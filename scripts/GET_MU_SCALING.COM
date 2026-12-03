@@ -1,33 +1,33 @@
-$!************************* EZ_IPL *****************************************           
+$!************************* EZ_IPL *****************************************
 $!
 $! GET_MU_SCALING.COM
 $!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2018.06.20
 $!  Copyright (c) 2011-2018 Vincent Stadelmann
-$!  Do not duplicate or distribute without written permission by author. 
+$!  Do not duplicate or distribute without written permission by author.
 $!
 $! DESCRIPTION:
-$!  Get AIM calibration into a symbol 
-$! 
+$!  Get AIM calibration into a symbol
+$!
 $! USAGE:
 $!  @ez:get__mu_scaling 'aim_file' 'variable' 'log_file'
 $!
 $! PARAMETERS:
 $!  P1  : Input AIM file
-$!  P2  : Variable out         
-$!  P3* : Log filename         (*eval_logfile2)         
+$!  P2  : Variable out
+$!  P3* : Log filename         (*eval_logfile2)
 $!
 $! EXAMPLE:
 $!  Read calibration information from scan.aim into symbols with prefix scan
 $!  @ez:get_mu_scaling scan.aim scan
 $!  The calibration value is available as scan__Mu_Scaling
 $!
-$! 
+$!
 $! VERSION HISTORY:
 $!  2018.06.20 VS
-$! 
-$!***************************************************************************            
+$!
+$!***************************************************************************
 $!
 $ say = "write sys$output"
 $ set output_rate=00:00:01
@@ -41,9 +41,9 @@ $ if p1 .eqs. "" then goto terminate
 $ if p2 .eqs. "" then goto terminate
 $ if (p3 .eqs. "") then p3 = eval_logfile2
 $
-$ show symbol p1
-$ show symbol p2
-$ show symbol p3
+$  show symbol p1
+$  show symbol p2
+$  show symbol p3
 $
 $! Search AIM header
 $   aix == "$ut:d3_io_examine.exe -l"
@@ -98,7 +98,7 @@ $  sh sym 'p3'__scanner_id*
 $  sh sym 'p3'__Mu_Scaling*
 $  sh sym 'p3'__Calibration*
 $  sh sym 'p3'__Density*
-$  
+$
 $!
 $ say "!! GET_MU_SCALING.COM: completed"
 $ say "=========================================================="

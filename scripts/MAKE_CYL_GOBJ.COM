@@ -1,28 +1,26 @@
-$!*************************************************            
+$!*************************************************
 $! MAKE_CYL_GOBJ.COM
-$!  2017.06.19 VS                    
-$!  2017.11.01 VS center Z is H/2    
-$!  2017.11.03 VS standalone module     
+$!  2017.06.19 VS
+$!  2017.11.01 VS center Z is H/2
+$!  2017.11.03 VS standalone module
 $!
 $! Description:
-$! 	Creates a cylinder GOBJ 
+$! 	Creates a cylinder GOBJ
 $!  P1: ISQ filename
 $!  P2: GOBJ output filename
 $!  P3: LOG file
-$!  P4: 
+$!  P4:
 $!
 $! USAGE:
-$!  @ue:make_cyl_gobj.com	'isq_file' 'gobj_output' 'log_filename' 'ipl_support' 
+$!  @ue:make_cyl_gobj.com	'isq_file' 'gobj_output' 'log_filename' 'ipl_support'
 $!
-$!*************************************************            
+$!*************************************************
 $!
 
-
-$ Incomplete !! Replace ipl_misc* in file by Px... 
+$ Incomplete !! Replace ipl_misc* in file by Px...
 
 $ exit
- 
- 
+
 $ say == "write sys$output "
 $ on error then exit
 $ set output_rate=00:00:01
@@ -35,9 +33,9 @@ $!
 $!  ====================   Filenames   ====================================
 $!
 $!	Parse input
-$    show symbol p1
-$    show symbol p2
-$    show symbol p3
+$  show symbol p1
+$  show symbol p2
+$  show symbol p3
 $!
 $!  Define intermediate filename
 $    cyl_filename  = p2 - ".GOBJ" + "_CYL_TMP.AIM"
@@ -68,11 +66,11 @@ $!
 $
 $! Calculate Base:
 $   if (f$locate(" ", "''ipl_misc1_0'") .lt. f$length("''ipl_misc1_0'"))
-$ 	  then 
-$       @ue:vector__make.com  Point_B 'ipl_misc1_0' 
+$     then
+$       @ue:vector__make.com  Point_B 'ipl_misc1_0'
 $       cyl_base_z_vox = Point_B_3
-$   else	
-$	  say "!! Setting center at image center"
+$   else
+$     say "!! Setting center at image center"
 $     icalc floor('isq__dim_x' / 2)
 $     cyl_center_x_vox = icalc_out
 $     icalc floor('isq__dim_y' / 2)
@@ -84,17 +82,17 @@ $!
 $! Height:
 $   max_cyl_height_vox = 'isq__dim_z' - ('cyl_base_z_vox'-1)
 $   sh sym max_cyl_height_vox
-$   if ('ipl_misc1_2' .gt. 0) 
+$   if ('ipl_misc1_2' .gt. 0)
 $    then
-$	    say "!! ipl_misc1_2 > 0"
-$       if ('ipl_misc1_2' .gt. 'max_cyl_height_vox') 
-$         then 
+$       say "!! ipl_misc1_2 > 0"
+$       if ('ipl_misc1_2' .gt. 'max_cyl_height_vox')
+$         then
 $           cyl_height_vox = max_cyl_height_vox
 $         else
 $           cyl_height_vox = ipl_misc1_2
 $       endif
-$    else 
-$	    say "!! ipl_misc1_2 < 0"
+$    else
+$       say "!! ipl_misc1_2 < 0"
 $       cyl_height_vox = max_cyl_height_vox
 $   endif
 $   icalc 'cyl_height_vox' * 'isq__voxel_size'
@@ -109,7 +107,7 @@ $   @ue:vector__add.com  'Point_B' 'Vec_H2' Point_C
 $!
 $! Generate cylinder
 $   @ue:create__cylinder.com	'ipl_fname0' 'cyl_radius_vox' 'Point_C' 'cyl_height_vox' 'isq__voxel_size' vx 127
-$   @ue:togobj.com	        	'ipl_fname0' 'ipl_fname1' 
+$   @ue:togobj.com	        	'ipl_fname0' 'ipl_fname1'
 $!
 $ exit
 $!

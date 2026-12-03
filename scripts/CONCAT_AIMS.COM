@@ -1,18 +1,18 @@
-$!************************* EZ_IPL *****************************************           
+$!************************* EZ_IPL *****************************************
 $!
 $! CONCAT_AIMS.COM
 $!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2022.12.03
 $!  Copyright (c) 2022 Vincent Stadelmann/EasyIPL
-$!  Do not duplicate or distribute without written permission by author. 
+$!  Do not duplicate or distribute without written permission by author.
 $!
 $! DESCRIPTION:
 $!  Concat two up to seven AIMs into one
-$! 
+$!
 $! USAGE:
 $!  @ez:concat_aims.com 'aim1_filename' 'aim2_filename' ... (min 2 - max 7) 'concat_filename'
-$! 
+$!
 $! PARAMETERS:
 $!  P1  : Input AIM 1
 $!  P2  : Input AIM 2
@@ -27,7 +27,7 @@ $!
 $! VERSION HISTORY:
 $!  2022.12.03 EZ format, multiple AIMs inputs
 $!
-$!***************************************************************************            
+$!***************************************************************************
 $!
 $ say = "write sys$output"
 $ say " "
@@ -36,14 +36,14 @@ $ say "!! CONCAT_AIMS.COM: "
 $ say "=========================================================="
 $!*
 $
-$! requires minimum two input AIMS and one output AIM
+$! Requires minimum two input AIMS and one output AIM
 $  if (p1 .eqs. "") then goto terminate
 $  if (p2 .eqs. "") then goto terminate
 $  if (p3 .eqs. "") then goto terminate
-$  
+$
 $  j = 1
 $  pj_loop:
-$    if (j .eq. 8) then goto exit_pj_loop 
+$    if (j .eq. 8) then goto exit_pj_loop
 $    k = j + 1
 $    sh sym p'j'
 $    if (p'k' .eqs. "") then goto exit_pj_loop
@@ -57,11 +57,11 @@ $   say "!! Number of input AIMS: ''nb_inputs' "
 $   say "!! Index of output AIM: ''index_output' "
 $
 $   ipl_tmp_file = p1 - ".AIM" + "_CONCAT_TMP.COM"
-$   open/write comfile 'ipl_tmp_file' 
+$   open/write comfile 'ipl_tmp_file'
 $   write comfile "$ ipl_batch"
 $   write comfile "/read in ''p1'"
 $   i = 1
-$   write_loop: 
+$   write_loop:
 $     i = i+1
 $     aim_file = p'i'
 $     write comfile "/read in2 ''aim_file'"

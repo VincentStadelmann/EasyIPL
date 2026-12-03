@@ -1,26 +1,26 @@
-$!************************* EZ_IPL *****************************************           
+$!************************* EZ_IPL *****************************************
 $! AIM_TO_TIF.COM
 $!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2011.09.20
 $!  Adapted from UCT_EVALUATION_V6_CONVERT by A. Laib
 $!  Copyright (c) 2018 Vincent Stadelmann/EasyIPL
-$!  Do not duplicate or distribute without written permission by author. 
+$!  Do not duplicate or distribute without written permission by author.
 $!
 $!
 $! DESCRIPTION:
 $!  Convert to image type (Only TIF for the moment)
-$! 
+$!
 $! USAGE:
 $!  @ez:aim_to_tif.com	'aim_filename' 'export_filename' 'from_slice' 'to_slice' 'n_slices' 'scale' 'global_pos (1/0*)' 'max (32000)'
-$! 
+$!
 $! DEPENDENCIES:
 $!  UT:SEQ_TO_IMAGE.EXE
-$! 
+$!
 $! PARAMETERS:
 $!  P1  : Input AIM file
 $!  P2* : Output TIF file
-$!  P3* : From slice nb (*0) 
+$!  P3* : From slice nb (*0)
 $!  P4* : To slice nb (*all)
 $!  P5* : Number of slices (*all)
 $!  P6* : Scale factor (*1)
@@ -29,12 +29,12 @@ $!  P8* : Norm max (32000*)
 $!
 $! EXAMPLE:
 $!  Transform image.aim into a series of tif files in scratch directory
-$!  @ez:aim_to_tif.com image.aim sys$scratch:image.tif 
+$!  @ez:aim_to_tif.com image.aim sys$scratch:image.tif
 $!
 $! VERSION HISTORY:
 $!  2018.10.18 EZ format
 $!
-$!***************************************************************************            
+$!***************************************************************************
 $
 $ say " "
 $ say "=========================================================="
@@ -58,16 +58,16 @@ $ if (p8 .eqs. "") then p8 = " " ! norm max
 $
 $ p2 = p2 - ".TIF" ! extension added by UT:SEQ_TO_IMAGE.EXE
 $
-$ show symbol p1 
-$ show symbol p2 
-$ show symbol p3 
-$ show symbol p4
-$ show symbol p5 
-$ show symbol p6 
-$ show symbol p7 
-$ show symbol p8
+$  show symbol p1
+$  show symbol p2
+$  show symbol p3
+$  show symbol p4
+$  show symbol p5
+$  show symbol p6
+$  show symbol p7
+$  show symbol p8
 $
-$! create tmp comfile with conversion procedure
+$! Create tmp comfile with conversion procedure
 $ command_file = p1 - ".AIM" + "_TMP_TIF.COM"
 $ sh sym command_file
 $
@@ -85,7 +85,7 @@ $ write/symbol comfile P5
 $ write/symbol comfile P6
 $ write/symbol comfile P7
 $ write/symbol comfile P8
-$ close comfile 
+$ close comfile
 $ @'command_file'
 $ del 'command_file';*
 $

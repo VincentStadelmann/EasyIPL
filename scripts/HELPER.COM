@@ -1,31 +1,31 @@
-$!****************************************************************************************            
+$!****************************************************************************************
 $! HELPER.COM
-$! 
+$!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2018.10.20
 $!  Copyright (c) 2018 Vincent Stadelmann/EasyIPL
 $!  Do not duplicate or distribute without written permission by author.
-$! 
+$!
 $! VERSION HISTORY:
 $!  2018.10.20 Created
 $!  2018.12.03 Header_line and Print_line to skip COPYRIGHTS and VERSION HISTORY
-$! 
+$!
 $! DESCRIPTION:
 $!  Help menu of an EasyIPL file
-$! 
+$!
 $! USAGE:
 $!  @ez:helper 'ez_file'
 $!
 $! PARAMETERS:
 $!  P1 : ez_file
 $!
-$!****************************************************************************************            
+$!****************************************************************************************
 $!
 $ say = "write sys$output"
 $ !sh sym p1
 $
 $!-------------------------------------------------------------
-$! Test inputs 
+$! Test inputs
 $!-------------------------------------------------------------
 $
 $ if (p1 .eqs. "") then goto terminate
@@ -57,13 +57,13 @@ $  __ez_tmp_help = f$search("''__ez_tmp_help'")
 $  !sh sym __ez_tmp_help
 $
 $!-------------------------------------------------------------
-$! Select relevant help from script header 
+$! Select relevant help from script header
 $!-------------------------------------------------------------
-$  ! read script line by line  
+$  ! read script line by line
 $  ! and copy relevant data to tmp file
 $  i = 0
 $  read_loop:
-$    read/end_of_file=exit_read_loop script_file script_line 
+$    read/end_of_file=exit_read_loop script_file script_line
 $    ! sym script_line
 $
 $    ! check for beginning/end of header
@@ -72,10 +72,10 @@ $    __flen = f$length(script_line)
 $    ! sh sym __floc1
 $    ! sh sym __flen1
 $
-$    if (__floc1 .lt. __flen) 
-$     then 
-$       if (header_line .eqs. "TRUE")  
-$         then 
+$    if (__floc1 .lt. __flen)
+$     then
+$       if (header_line .eqs. "TRUE")
+$         then
 $           header_line = "FALSE"
 $         else
 $           header_line = "TRUE"
@@ -95,7 +95,7 @@ $    if (__floc4 .lt. __flen .or. __floc5 .lt. __flen) then print_line = "TRUE"
 $    if (__floc6 .lt. __flen .or. __floc6 .lt. __flen) then print_line = "TRUE"
 $
 $    ! Print lines of help to temp file
-$    if (print_line .eqs. "TRUE" .and. header_line .eqs. "TRUE") 
+$    if (print_line .eqs. "TRUE" .and. header_line .eqs. "TRUE")
 $      then
 $        script_line = script_line - "$!"
 $        write/symbol tmp_help script_line
@@ -105,9 +105,9 @@ $
 $  exit_read_loop:
 $  close tmp_help
 $  close script_file
-$ 
+$
 $!-------------------------------------------------------------
-$! Show tmp file 
+$! Show tmp file
 $!-------------------------------------------------------------
 $
 $  type '__ez_tmp_help'

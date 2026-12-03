@@ -1,21 +1,21 @@
-$!*************************************************            
+$!*************************************************
 $! CREATE__CYLINDER.COM
 $! 2017.06.19 V Stadelmann
 $! 2018.04.24 VS new format ","
-$! 
+$!
 $! Description:
 $! Creates a cylinder AIM (see below)
-$!   P1: Filename 
-$!   P2: Radius                      
+$!   P1: Filename
+$!   P2: Radius
 $!   P3: Cyl center          (default=(r,r,r) )
-$!   P4: Height              (default = 2r)        
-$!   P5: Voxel size          (default = 1.00) 
+$!   P4: Height              (default = 2r)
+$!   P5: Voxel size          (default = 1.00)
 $!   P6: Units (mm/vx)       (default = mm)
-$!   P7: Value               (default = 127) 
+$!   P7: Value               (default = 127)
 $!
 $! USAGE:
-$!  @ez:create__cylinder.com	'cyl_filename' 'cyl_radius' 'cyl_center*' 'opt_cyl_height*' 'el_size*' 'units*' 'value*' 
-$!*************************************************            
+$!  @ez:create__cylinder.com	'cyl_filename' 'cyl_radius' 'cyl_center*' 'opt_cyl_height*' 'el_size*' 'units*' 'value*'
+$!*************************************************
 $!*
 $!
 $ say = "write sys$output"
@@ -42,8 +42,8 @@ $    if (j .lt. 7) then goto pj_loop2
 $!
 $  if (p2 .eqs. 0)  then goto terminate2
 $  if (p3 .eqs. "") then p3 := 'p2','p2','p2'
-$  if (p4 .eqs. "") 
-$    then 
+$  if (p4 .eqs. "")
+$    then
 $      icalc 2 * 'p2'
 $      p4 = icalc_out
 $  endif
@@ -113,7 +113,7 @@ $   @ez:vector__make.com 	vec_margin 2 2 2
 $   @ez:vector__subtract.com 'cyl_center_vx' 'canvas_delta_vx' canvas_pos
 $   @ez:vector__floor.com	'canvas_pos' canvas_pos_vx
 $   @ez:vector__subtract.com 'canvas_pos_vx' 'vec_margin'  canvas_pos_vx
-$ 
+$
 $   say "!! Cylinder base = center_x , center_y , center_z - h/2 "
 $   @ez:vector__make.com 	base_delta_mm 0 0 'cyl_halfheight_mm'
 $   @ez:vector__subtract.com 'cyl_center_mm' 'base_delta_mm' cyl_base_mm
@@ -155,16 +155,16 @@ $   exit
 $ terminate1:
 $   say "  "
 $   say "P1: Filename "
-$   say "P2: Radius    "                  
-$   say "P3*: Cyl center  (default=r,r,r) "      
-$   say "P4*: Height      (default=2r) "      
+$   say "P2: Radius    "
+$   say "P3*: Cyl center  (default=r,r,r) "
+$   say "P4*: Height      (default=2r) "
 $   say "P5*: Voxel size  (default=1)"
 $   say "P6*: Units       (MM*/VX)"
 $   say "P7*: Value       (default = 127) "
 $   exit
 $ terminate2:
-$	say "!! Cylinder of radius 0 not possible"
+$   say "!! Cylinder of radius 0 not possible"
 $   exit
 $ terminate3:
-$	say "!! Units must be ""MM"" or ""VX"" "
+$   say "!! Units must be ""MM"" or ""VX"" "
 $   exit

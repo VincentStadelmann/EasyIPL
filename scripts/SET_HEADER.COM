@@ -1,15 +1,15 @@
-$!************************* EZ_IPL *****************************************           
+$!************************* EZ_IPL *****************************************
 $!
 $! SET_HEADER.COM
-$! 
+$!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2010.06.03
 $!  Copyright (c) 2018 Vincent Stadelmann/EasyIPL
 $!  Do not duplicate or distribute without written permission by author.
-$! 
+$!
 $! DESCRIPTION:
 $!  Change the position, offset and element size headers in file
-$! 
+$!
 $! USAGE:
 $!  @ez:set_header.com  'in_file' 'out_file' 'new_pos' 'new_offset' 'new_elsize'
 $!
@@ -19,18 +19,18 @@ $!  P2* : Output AIM file                               (*_SH.AIM)
 $!  P3* : New position vector p1,p2,p3                  (*0,0,0)
 $!  P4* : New offset vector o1,o2,o3                    (*0,0,0)
 $!  P5* : New element size vector e1,e2,e3              (*-1,-1,-1 = no change)
-$! 
+$!
 $! EXAMPLE:
-$!  Move an image to global coordinate system origin  
-$!  @ez:set_header image.aim image.aim 
-$! 
+$!  Move an image to global coordinate system origin
+$!  @ez:set_header image.aim image.aim
+$!
 $! VERSION HISTORY:
 $!  2013.03.08 Bug fix
 $!  2013.12.10 Outputfile, pos1 -> pos2, pos3
 $!  2018.03.05 vec format
 $!  2018.10.20 EZ Format
 $!
-$!***************************************************************************            
+$!***************************************************************************
 $!*
 $
 $ say = "write sys$output"
@@ -46,11 +46,11 @@ $ if (p3 .eqs. "") then p3 = "0,0,0"
 $ if (p4 .eqs. "") then p4 = "0,0,0"
 $ if (p5 .eqs. "") then p5 = "-1,-1,-1"
 $
-$ show symbol p1
-$ show symbol p2
-$ show symbol p3
-$ show symbol p4
-$ show symbol p5
+$  show symbol p1
+$  show symbol p2
+$  show symbol p3
+$  show symbol p4
+$  show symbol p5
 $
 $ if (f$locate(",", p3) .eq. f$length(p3)) then goto terminate
 $ if (f$locate(",", p4) .eq. f$length(p4)) then goto terminate

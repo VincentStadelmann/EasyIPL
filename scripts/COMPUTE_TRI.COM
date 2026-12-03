@@ -27,7 +27,7 @@ $!  (P2)__th   : Plate thickness
 $!
 $! NOTES:
 $!  The XY border keeps the full surface; no Z border is added so that
-$!  the scan cutting planes are removed from the triangulation.
+$!  The scan cutting planes are removed from the triangulation.
 $!
 $! VERSION HISTORY:
 $!  2026.12.03 Reconstructed from GET_TRI_SVTH / GET_TRI logic.
@@ -50,10 +50,10 @@ $
 $ @ez:vector__parse 'p3' __ct_border
 $ if (__ct_border__h .nes. "V") then goto terminate
 $
-$ show symbol p1
-$ show symbol p2
-$ show symbol p3
-$ show symbol p4
+$  show symbol p1
+$  show symbol p2
+$  show symbol p3
+$  show symbol p4
 $
 $! Select this call's TRI results from the evaluation log.
 $ if ("''get__tri_skip'" .eqs. "") then get__tri_skip == 0

@@ -1,26 +1,26 @@
-$!****************************************************************************************            
+$!****************************************************************************************
 $! HELP.COM
-$! 
+$!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2018.11.08
 $!  Copyright (c) 2018 Vincent Stadelmann/EasyIPL
 $!  Do not duplicate or distribute without written permission by author.
-$! 
+$!
 $! VERSION HISTORY:
 $!  2018.11.08 Created
 $!  2021.03.05 Replaced 'help list' by 'list'
-$! 
+$!
 $! DESCRIPTION:
 $!  EasyIPL help menu
-$! 
+$!
 $! USAGE:
 $!  @ez:help
 $!  @ez:help 'query'
 $!
 $! PARAMETERS:
-$!  P1* : query 
+$!  P1* : query
 $!
-$!****************************************************************************************            
+$!****************************************************************************************
 $!
 $ say = "write sys$output"
 $!*
@@ -44,13 +44,13 @@ $ say " "
 $ @ez:header
 $ say " "
 $ type sys$input
- 
+
 ==============================================================================
- 
+
   EasyIPL is a collection of macros designed for fast and efficient
-  IPL scripts development on SCANCO environments. 
-  
-  V1.02 2021-01-20 
+  IPL scripts development on SCANCO environments.
+
+  V1.02 2021-01-20
   Tested with IPL V5.42 & OpenVMS V8.3
 
   COPYRIGHTS:
@@ -62,15 +62,14 @@ $ type sys$input
 
    To list all available scripts:
     @ez:list
-    
+
    To search for a script based on a keyword
     @ez:help keyword
-    
-   To get help for a specific script:
-    @ez:script_name 
-  
-==============================================================================
 
+   To get help for a specific script:
+    @ez:script_name
+
+==============================================================================
 
 $ goto terminate
 $
@@ -80,7 +79,7 @@ $!-------------------------------------------------------------
 $
 $ help_script:
 $ say "=========================================================="
-$ @ez:helper.com 'p1' 
+$ @ez:helper.com 'p1'
 $ goto terminate
 $
 $!-------------------------------------------------------------
@@ -88,7 +87,7 @@ $! Help list: list all available scripts in EZ
 $!-------------------------------------------------------------
 $
 $ help_list:
-$ @ez:list.com 
+$ @ez:list.com
 $ goto terminate
 $
 $!-------------------------------------------------------------

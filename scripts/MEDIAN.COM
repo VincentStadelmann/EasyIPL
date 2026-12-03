@@ -1,37 +1,37 @@
-$!************************* EZ_IPL *****************************************           
+$!************************* EZ_IPL *****************************************
 $!
 $! MEDIAN.COM
-$! 
+$!
 $! COPYRIGHTS:
-$!  Written by: Vincent Stadelmann 2014.12.18 
+$!  Written by: Vincent Stadelmann 2014.12.18
 $!  Copyright (c) 2018 Vincent Stadelmann/EasyIPL
 $!  Do not duplicate or distribute without written permission by author.
-$! 
+$!
 $! DESCRIPTION:
-$!  Apply median filter of support S to an image 
+$!  Apply median filter of support S to an image
 $!  The filter kernel is K = 2*S+1
-$!  The first S slices of the image are lost after filtering, 
-$!  the fill_offset = true will fill the lost slices with copies
-$! 
+$!  The first S slices of the image are lost after filtering,
+$!  The fill_offset = true will fill the lost slices with copies
+$!
 $! USAGE:
-$!  @ez:median	'in_file' 'out_file' 'kernel' 'fill_offset?' 
+$!  @ez:median	'in_file' 'out_file' 'kernel' 'fill_offset?'
 $!
 $! PARAMETERS:
 $!  P1  : Input AIM file
 $!  P2* : Output AIM file       (*_MED.AIM)
 $!  P3* : Kernel size           (*0)
 $!  P4* : Fill offset?          (*true/false)
-$! 
+$!
 $! EXAMPLE:
-$!  Filter image.aim with a median filter of kernel 5 
-$!  and fill the 5 lost slices with duplicates
+$!  Filter image.aim with a median filter of kernel 5
+$!  And fill the 5 lost slices with duplicates
 $!  @ez:median image.aim median.aim 5 true
-$! 
+$!
 $! VERSION HISTORY:
 $!  2015.12.01 New option fill_offset
 $!  2018.10.19 EZ Format
 $!
-$!***************************************************************************            
+$!***************************************************************************
 $!
 $ say = "write sys$output"
 $ say " "
@@ -62,19 +62,19 @@ $ IPL_BATCH
 /read
   -name                      in
   -filename                  "P1
-  
+
 /median_filter
   -input                     in
   -output                    out
   -support                   "P3
-  
+
 "fill_offs
 
 /write
   -name                      out
   -filename                  "P2
   -compress_type             bin
-  -version_020               true    
+  -version_020               true
 
 ..
 $!#

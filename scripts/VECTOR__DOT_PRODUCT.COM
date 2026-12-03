@@ -1,12 +1,12 @@
-$!************************* EZ_IPL *****************************************    
-$!       
+$!************************* EZ_IPL *****************************************
+$!
 $! VECTOR__DOT_PRODUCT.COM
 $!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2017.07.11
 $!  Copyright (c) 2018 Vincent Stadelmann/EasyIPL
 $!  Do not duplicate or distribute without written permission by author.
-$! 
+$!
 $! DESCRIPTION:
 $!  Computes the dot product of u.v = u_1*v_1 + u_2*v_2 + u_3*v_3
 $!
@@ -25,40 +25,40 @@ $!  2018.10.22 EZ Format
 $!  2018.11.20 New attributes
 $!  2018.11.21 Icalc_nolog
 $!
-$!***************************************************************************                    
+$!***************************************************************************
 $
-$  @ez:vector__init.com 
+$  @ez:vector__init.com
 $
 $ say "  "
-$! say "=========================================================="
+$! Say "=========================================================="
 $ say "!! VECTOR__DOT_PRODUCT.COM:  "
-$! say "=========================================================="
+$! Say "=========================================================="
 $
 $
 $  if (p1 .eqs. "") then goto terminate
 $  if (p2 .eqs. "") then goto terminate
 $  if (p3 .eqs. "") then goto terminate
 $
-$!  show symbol p1
-$!  show symbol p2
-$!  show symbol p3
+$!  Show symbol p1
+$!  Show symbol p2
+$!  Show symbol p3
 $
-$  @ez:vector__parse.com  'p1' __vdp_u 
-$  @ez:vector__parse.com  'p2' __vdp_v 
+$  @ez:vector__parse.com  'p1' __vdp_u
+$  @ez:vector__parse.com  'p2' __vdp_v
 $  if (__vdp_u__h .nes. "V") then goto terminate1
 $  if (__vdp_v__h .nes. "V") then goto terminate1
 $
-$!  say "!! Compute dot product: u.v = u_1*v_1 + u_2*v_2 + u_3*v_3"
+$!  Say "!! Compute dot product: u.v = u_1*v_1 + u_2*v_2 + u_3*v_3"
 $   ic_nolog
 $   icalc  '__vdp_u__1'*'__vdp_v__1' + '__vdp_u__2'*'__vdp_v__2' + '__vdp_u__3'*'__vdp_v__3'
 $   'p3' == icalc_out
-$   
+$
 $  sh sym 'p3'
 $!
-$! say "  "
-$! say "!! VECTOR__DOT_PRODUCT.COM:	Completed "
-$! say "==========================================================" 
-$ exit 
+$! Say "  "
+$! Say "!! VECTOR__DOT_PRODUCT.COM:	Completed "
+$! Say "=========================================================="
+$ exit
 $
 $
 $ terminate:
@@ -68,7 +68,7 @@ $
 $ terminate1:
 $   say "  "
 $   say "!! VECTOR__DOT_PRODUCT Error: invalid parameters"
-$   sh sym p1
-$   sh sym p2
-$   sh sym p3
+$  show symbol p1
+$  show symbol p2
+$  show symbol p3
 $   exit

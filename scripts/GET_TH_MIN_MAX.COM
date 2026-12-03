@@ -1,17 +1,17 @@
-$!************************* EZ_IPL *****************************************           
+$!************************* EZ_IPL *****************************************
 $!
 $! GET_TH_MIN_MAX.COM
 $!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2018.12.17
 $!  Copyright (c) 2011-2018 Vincent Stadelmann
-$!  Do not duplicate or distribute without written permission by author. 
+$!  Do not duplicate or distribute without written permission by author.
 $!
 $! DESCRIPTION:
 $!  Get max min thickness from histogram into symbol
-$! 
+$!
 $! USAGE:
-$!  @ez:get_th_min_max 'histo_file' 'variable_out' 
+$!  @ez:get_th_min_max 'histo_file' 'variable_out'
 $!
 $! PARAMETERS:
 $!  P1  : Input histogram file
@@ -22,11 +22,11 @@ $!  Read the minimum and maximum thickness from thickness.txt
 $!  @ez:get_th_min_max thickness.txt scan
 $!  The values are available as scan__th_min and scan__th_max
 $!
-$! 
+$!
 $! VERSION HISTORY:
 $!  2018.12.17 Created
-$! 
-$!***************************************************************************            
+$!
+$!***************************************************************************
 $!
 $ say = "write sys$output
 $ set output_rate=00:00:01
@@ -38,8 +38,8 @@ $!*
 $ if (p1 .eqs. "") then goto terminate
 $ if (p2 .eqs. "") then p2 := aim
 $
-$ show symbol p1
-$ show symbol p2
+$  show symbol p1
+$  show symbol p2
 $
 $ if (f$search("''p1'") .eqs. "")
 $  then
@@ -57,7 +57,7 @@ $ loop_histo:
 $   read/end_of_file=end_histo __histofile __histo_line
 $   __gtmm_i = __gtmm_i + 1
 $   __histo_line_'__gtmm_i' = __histo_line
-$!   sh sym __histo_line_'__gtmm_i'
+$!   Sh sym __histo_line_'__gtmm_i'
 $   goto loop_histo
 $
 $ end_histo:
@@ -71,7 +71,7 @@ $  __th_max = f$element(0," ",__line_max)
 $
 $  close __histofile
 $
-$! Legacy 
+$! Legacy
 $ 'variable_name'th_min == __th_min
 $ 'variable_name'th_max == __th_max
 $

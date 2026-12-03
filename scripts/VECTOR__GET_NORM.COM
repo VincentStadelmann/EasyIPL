@@ -1,43 +1,43 @@
-$!************************* EZ_IPL *****************************************    
-$!       
+$!************************* EZ_IPL *****************************************
+$!
 $! VECTOR__GET_NORM.COM
 $!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2017.07.10
 $!  Copyright (c) 2018 Vincent Stadelmann/EasyIPL
 $!  Do not duplicate or distribute without written permission by author.
-$! 
+$!
 $! DESCRIPTION:
 $!  Get the norm of a vector
 $!
 $! PARAMETERS:
 $!  P1 : vector U (ux.uy.uz)
-$!  P2 : Norm symbol 
+$!  P2 : Norm symbol
 $!
 $! USAGE:
 $!   @ez:VECTOR__GET_NORM  'in_vec' out_norm
 $!
 $! VERSION HISTORY:
-$! 2017.07.11 V. Stadelmann 
-$! 2017.08.24 new format "," 
-$! 2019.02.28 EZ  
+$! 2017.07.11 V. Stadelmann
+$! 2017.08.24 new format ","
+$! 2019.02.28 EZ
 $!
-$!***************************************************************************                    
+$!***************************************************************************
 $
-$  @ez:vector__init.com 
+$  @ez:vector__init.com
 $
 $ say "  "
-$! say "=========================================================="
+$! Say "=========================================================="
 $ say "!! VECTOR__GET_NORM.COM:  "
-$! say "=========================================================="                    
+$! Say "=========================================================="
 $
 $  if (p1 .eqs. "") then goto terminate
 $  if (p2 .eqs. "") then goto terminate
 $
-$!  show symbol p1
-$!  show symbol p2
+$!  Show symbol p1
+$!  Show symbol p2
 $
-$  @ez:vector__parse.com  'p1' __vgn_u 
+$  @ez:vector__parse.com  'p1' __vgn_u
 $  if (__vgn_u__h .nes. "V") then goto terminate1
 $
 $! Compute norm: ||u|| = sqrt(u_1^2+u_2^2+u_3^2)"
@@ -49,13 +49,13 @@ $
 $   ic_nolog
 $   icalc floor('normu')
 $   'p2'_int == icalc_out
-$   
+$
 $   sh sym 'p2'*
 $!
 $ say "  "
 $ say "!! VECTOR__GET_NORM.COM:	Completed "
-$ say "==========================================================" 
-$ exit 
+$ say "=========================================================="
+$ exit
 $
 $ terminate:
 $   @ez:helper VECTOR__GET_NORM
@@ -64,7 +64,7 @@ $
 $ terminate1:
 $   say "  "
 $   say "!! VECTOR__GET_NORM Error: invalid parameters"
-$   sh sym p1
-$   sh sym p2
-$   sh sym p3
+$  show symbol p1
+$  show symbol p2
+$  show symbol p3
 $   exit

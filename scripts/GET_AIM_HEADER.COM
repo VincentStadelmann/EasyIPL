@@ -1,22 +1,22 @@
-$!************************* EZ_IPL *****************************************           
+$!************************* EZ_IPL *****************************************
 $!
 $! GET_AIM_HEADER.COM
 $!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2019.03.08
 $!  Copyright (c) 2011-2019 Vincent Stadelmann
-$!  Do not duplicate or distribute without written permission by author. 
+$!  Do not duplicate or distribute without written permission by author.
 $!
 $! DESCRIPTION:
-$!  Get SampleNo, MeasNo, SampleName 
+$!  Get SampleNo, MeasNo, SampleName
 $!  Voxel size, mu scaling, ...	from AIM file
-$! 
+$!
 $! USAGE:
 $!  @ez:get_aim_header 'aim_name' variable_name
 $!
 $! PARAMETERS:
 $!  P1  : Input AIM file
-$!  P2* : Variable out         (*aim) 
+$!  P2* : Variable out         (*aim)
 $!
 $! EXAMPLE:
 $!  Read the AIM header into symbols with the prefix scan
@@ -29,8 +29,8 @@ $!  2017.11.16 Added samp_namet
 $!  2017.11.22 Remove skips since it is based on "pipe aix" not "pipe search"
 $!  2018.12.18 EZ format + rename
 $!  2019.03.08 Combine get_info and get_mu_scaling
-$! 
-$!***************************************************************************            
+$!
+$!***************************************************************************
 $!
 $ say = "write sys$output"
 $ say " "
@@ -41,8 +41,8 @@ $!*
 $
 $ if p1 .eqs. "" then goto terminate
 $ if (p2 .eqs. "") then p2 = "aim"
-$ show symbol p1
-$ show symbol p2
+$  show symbol p1
+$  show symbol p2
 $
 $ if (f$search(p1) .eqs. "") then goto file_not_found
 $
@@ -63,8 +63,8 @@ $  call pipe_aix 'p1' "Calibration Data" __gah_Calibration_Data
 $  'p2'__Calibration_Data == __gah_Calibration_Data
 $
 $  ! parse Calibration
-$  if (f$locate(",", __gah_Calibration_Data) .nes. f$length(__gah_Calibration_Data)) 
-$    then 
+$  if (f$locate(",", __gah_Calibration_Data) .nes. f$length(__gah_Calibration_Data))
+$    then
 $      'p2'__tube_tension == f$element(0,",",__gah_Calibration_Data)
 $      'p2'__filter ==  f$edit(f$element(1,",",__gah_Calibration_Data), "trim,compress")
 $      'p2'__BH == f$edit(f$element(2,",",__gah_Calibration_Data) - "BH:", "trim,compress")
@@ -80,10 +80,10 @@ $  call pipe_aix 'p1' "Density: slope" 'p2'__Density_slope
 $  call pipe_aix 'p1' "Density: intercept" 'p2'__Density_intercept
 $
 $  sh sym 'p2'__*
-$  
+$
 $ subroutines:
-$!==========================================================            
-$! Subroutine trim_text adapted from Tomi Koller 
+$!==========================================================
+$! Subroutine trim_text adapted from Tomi Koller
 $ TRIM_TEXT: SUBROUTINE
 $   __TT_SPEC = "_"
 $   __TT_TEMP = f$edit(P1, "trim,compress")
@@ -102,8 +102,8 @@ $    I = I + 1
 $    IF (I .LT. LEN) THEN GOTO START
 $   'P2' :== '__TT_TEMP'
 $ ENDSUBROUTINE
-$!==========================================================  
-$! Subroutine pipe ct_header 
+$!==========================================================
+$! Subroutine pipe ct_header
 $ PIPE_AIX: SUBROUTINE
 $! Search AIM header
 $   aix = "$ut:d3_io_examine.exe -l"
@@ -116,15 +116,15 @@ $   pipe aix '__pch_aim' | search sys$pipe "''__pch_text'" | (read sys$input lin
 $   '__pch_sym' == f$edit(f$trnlnm("line_log") - "''__pch_text'", "trim,compress")
 $
 $ ENDSUBROUTINE
-$!==========================================================            
+$!==========================================================
 $ goto complete
-$  
+$
 $ file_not_found:
 $ say "  "
 $ say "!! "
 $ say "!! ERROR:  AIM file not found"
 $ say "!! "
-$ 
+$
 $ complete:
 $ say "  "
 $! #

@@ -1,21 +1,21 @@
-$!****************************************************************************************            
+$!****************************************************************************************
 $! TO_UPPERCASE.COM
-$! 
+$!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2021.07.08
 $!  Copyright (c) 2021 Vincent Stadelmann/EasyIPL
 $!  Do not duplicate or distribute without written permission by author.
-$! 
+$!
 $! VERSION HISTORY:
 $!  2021.07.08 V.Stadelmann
-$! 
+$!
 $! DESCRIPTION:
 $!  User script to rename all files in directory with uppercase names
-$! 
+$!
 $! USAGE:
 $!  In UCT_EVALUATION -> "User-script" -> EZ:TO_UPPERCASE.COM
-$! 
-$!****************************************************************************************            
+$!
+$!****************************************************************************************
 $
 $ WRITE OUTFILE "$   say=""write sys$output""  "
 $ WRITE OUTFILE "$   say ""=========================================================="" "

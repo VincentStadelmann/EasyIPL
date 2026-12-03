@@ -1,4 +1,4 @@
-$!************************* EZ_IPL *****************************************           
+$!************************* EZ_IPL *****************************************
 $!
 $! ISQ_TO_AIM_GOBJFIT.COM
 $!
@@ -6,10 +6,10 @@ $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2016.06.27
 $!  Copyright (c) 2018 Vincent Stadelmann/EasyIPL
 $!  Do not duplicate or distribute without written permission by author.
-$! 
+$!
 $! DESCRIPTION:
 $!  Cuts out an AIM from an ISQ based on the position of a GOBJ
-$! 
+$!
 $! USAGE:
 $!  @ez:isq_to_aim_gobjfit.com 'in_file' 'gobj_file' 'out_file' 'border' 'apply_gobj?'
 $!
@@ -19,17 +19,17 @@ $!  P2* : Input GOBJ file       (*.GOBJ)
 $!  P3* : Output AIM file       (*.AIM)
 $!  P4* : Border                (*0)
 $!  P5* : Apply GOBJ ?        	(true/*false)
-$! 
+$!
 $! EXAMPLE:
-$!  Cut out image.aim from image.isq based on image.gobj  
+$!  Cut out image.aim from image.isq based on image.gobj
 $!  @ez:isq_to_aim_gobjfit image.isq image.aim image.gobj
-$! 
+$!
 $! VERSION HISTORY:
 $!  2017.10.26 Apply_gobj_str instead of cases
 $!  2018.10.19 EZ Format
 $!  2018.10.22 Reorder p4 and p5
 $!
-$!***************************************************************************            
+$!***************************************************************************
 $
 $  say = "write sys$output"
 $  say " "
@@ -66,7 +66,7 @@ $ ipl_batch
   -isq_filename              "p1
   -gobj_filename             "p2
   -border                    "p4
-  
+
 "__iag_apply_gobj_str
 
 /write

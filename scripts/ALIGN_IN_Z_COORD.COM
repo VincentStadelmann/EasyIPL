@@ -1,9 +1,9 @@
-$!**************************************************************************************************                        
+$!**************************************************************************************************
 $! ALIGN_IN_Z_COORD.COM
-$! 2011.09.20 V. Stadelmann 
+$! 2011.09.20 V. Stadelmann
 $! Mod 2014.04.02 HEADER, usage
 $! Mod 2017.07.10 Accept "." or " " for coordinates separator (compatibility with uct_evaluation)
-$! 
+$!
 $! USAGE:
 $! Aligns image based on coordinate matrix
 $!  P1 : input AIM
@@ -15,7 +15,7 @@ $!  P6 : interpolation
 $!
 $! USAGE:
 $!   @'scripts_dir'align_in_z_coord.com	'input_filename' 'out_filename' 'org1.org2.org3' 'oz1.oz2.oz3' 'oxz1.oxz2.oxz3' 'interpol'
-$!**************************************************************************************************                        
+$!**************************************************************************************************
 $!*
 $!
 $ say = "write sys$output"
@@ -57,7 +57,7 @@ $ IPL_BATCH
 /read
   -name                     in
   -filename                 "P1
-  
+
 /align_z
   -input					in
   -output					out
@@ -68,10 +68,10 @@ $ IPL_BATCH
 
 /header_geo_set
   -input                     out
-  -off_new                   0 0 0 
-  -pos_new                   0 0 0 
+  -off_new                   0 0 0
+  -pos_new                   0 0 0
   -el_size_mm_new            -1
-  
+
 /write
   -name                      out
   -filename                  "P2
@@ -80,8 +80,8 @@ $ IPL_BATCH
 
 ..
 $ say "!! ALIGN_IN_Z_COORD.COM:	Completed "
-$ say "==========================================================" 
-$ exit 
+$ say "=========================================================="
+$ exit
 $!
 $ terminate:
 $ say "!!  P1 : input AIM  "

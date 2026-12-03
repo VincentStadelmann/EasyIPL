@@ -1,18 +1,18 @@
-$!************************* EZ_IPL *****************************************           
+$!************************* EZ_IPL *****************************************
 $!
 $! DIVIDE_AIMS.COM
 $!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2018.06.18
 $!  Copyright (c) 2018 Vincent Stadelmann/EasyIPL
-$!  Do not duplicate or distribute without written permission by author. 
+$!  Do not duplicate or distribute without written permission by author.
 $!
 $! DESCRIPTION:
 $!  Divide voxel values of one AIM by voxels values of another AIM
-$! 
+$!
 $! USAGE:
 $!  @ez:divide_aims.com 'aim1_file' 'aim2_file' 'div_file' 'common_only?'
-$! 
+$!
 $! PARAMETERS:
 $!  P1  : Input AIM 1
 $!  P2  : Input AIM 2
@@ -21,12 +21,12 @@ $!  P4* : Common region only? (*true/false)
 $!
 $! EXAMPLE:
 $!   Divide numerator.aim by denominator.aim only in common region
-$!   @ez:divide_aims  numerator.aim denominator.aim result.aim 
+$!   @ez:divide_aims  numerator.aim denominator.aim result.aim
 $!
 $! VERSION HISTORY:
 $!  2018.10.19 EZ Format
 $!
-$!***************************************************************************            
+$!***************************************************************************
 $!
 $ say = "write sys$output"
 $ say " "
@@ -54,13 +54,13 @@ $ IPL_BATCH
 /read
   -name                      aim2
   -filename                  "P2
-  
+
 /divide_volumes
   -input1                    aim1
   -input2                    aim2
   -output                    div
   -common_region_only        "p4
-  	
+
 /write
   -name                      div
   -filename                  "P3
@@ -74,19 +74,4 @@ $ exit
 $ terminate:
 $  @ez:helper DIVIDE_AIMS.com
 $ exit
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
-  
+

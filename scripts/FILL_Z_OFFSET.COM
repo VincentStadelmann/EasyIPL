@@ -1,13 +1,13 @@
-$!*************************************************            
+$!*************************************************
 $! FILL_Z_OFFSET.COM
 $! 2012.06.06 V. Stadelmann
 $!	2016.12.16 p3 can have "." to give variable borders
 $!	2017.10.26 p3 can have "." to give variable borders
-$! 
+$!
 $! USAGE:
 $! Cuts out empty regions
 $!  @UE:FILL_Z_OFFSET.COM	'seg_filename' 'cut_filename' 'ipl_border_z'
-$!*************************************************            
+$!*************************************************
 $!
 $ say = "write sys$output"
 $ say "=========================================================="
@@ -19,9 +19,9 @@ $!
 $ if (p1 .eqs. "") then goto terminate
 $ if (p2 .eqs. "") then goto terminate
 $ if (p3 .nes. "") then goto terminate
-$ show symbol p1 
-$ show symbol p2 
-$ show symbol p3 
+$  show symbol p1
+$  show symbol p2
+$  show symbol p3
 $!
 $ IPL_BATCH
 
@@ -33,7 +33,7 @@ $ IPL_BATCH
 
 /bounding_box_cut
   -input                     in
-  -output                    out 
+  -output                    out
   -z_only                    false
   -border                    0 0 "p3  
 
@@ -43,8 +43,8 @@ $ IPL_BATCH
 
 !! mirror out slices that were stolen in gauss
 /fill_offset_duplicate
-  -input                     out  
-  
+  -input                     out
+
 /write_v020
   -name                      out
   -filename                  "p2

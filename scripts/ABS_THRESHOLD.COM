@@ -1,15 +1,15 @@
-$!************************* EZ_IPL *****************************************           
+$!************************* EZ_IPL *****************************************
 $!
 $! ABS_THRESHOLD.COM
 $!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2012.09.05
 $!  Copyright (c) 2011-2018 Vincent Stadelmann
-$!  Do not duplicate or distribute without written permission by author. 
+$!  Do not duplicate or distribute without written permission by author.
 $!
 $! DESCRIPTION:
 $!  Threshold an image with absolute value
-$! 
+$!
 $! USAGE:
 $!  @ez:abs_threshold.com 'input_filename' 'seg_filename' 'lower' 'upper' 'value'
 $!
@@ -28,7 +28,7 @@ $! VERSION HISTORY:
 $!  2016.01.10 Added default values
 $!  2018.10.18 EZ format
 $!
-$!***************************************************************************            
+$!***************************************************************************
 $
 $ say = "write sys$output"
 $ say " "
@@ -39,9 +39,9 @@ $!*
 $
 $  if (p1 .eqs. "") then goto terminate
 $  if (p2 .eqs. "") then p2 = p1 -".AIM" + "_SEG.AIM"
-$  if (p3 .eqs. "") then p3 = 0 
+$  if (p3 .eqs. "") then p3 = 0
 $  if (p4 .eqs. "") then p4 = 32767
-$  if (p5 .eqs. "") then p5 = 127 
+$  if (p5 .eqs. "") then p5 = 127
 $
 $  show symbol p1
 $  show symbol p2
@@ -54,7 +54,7 @@ $ ipl_batch
 /read
   -name                      in
   -filename                  "p1
-  
+
 /absolute_threshold
   -input                     in
   -output                    out
@@ -62,12 +62,12 @@ $ ipl_batch
   -upper_in_abs              "p4
   -grayscale_or_scaledvalues true
   -value_in_range            "p5
-     
+
 /write
   -name                      out
   -filename                  "p2
   -compress_type             bin
-  -version_020               true    
+  -version_020               true
 
 ..
 $!#

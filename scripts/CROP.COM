@@ -1,16 +1,16 @@
-$!************************* EZ_IPL *****************************************           
+$!************************* EZ_IPL *****************************************
 $!
 $! CROP.COM
-$! 
+$!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2012.06.06
 $!  Copyright (c) 2018 Vincent Stadelmann/EasyIPL
 $!  Do not duplicate or distribute without written permission by author.
-$! 
+$!
 $! DESCRIPTION:
-$!  Crops an image to specified dimensions 
+$!  Crops an image to specified dimensions
 $!  (in local or global coordinates)
-$! 
+$!
 $! USAGE:
 $!  @ez:crop	'in_file' 'out_file' 'position' 'dimensions' 'global_or_local?'
 $!
@@ -32,7 +32,7 @@ $!  2016.01.05 coordinates in vector format
 $!  2018.03.07 minor fixes
 $!  2018.10.19 EZ format, vector forms
 $!
-$!***************************************************************************            
+$!***************************************************************************
 $!
 $ say = "write sys$output"
 $ say " "
@@ -50,11 +50,11 @@ $    if (p4 .eqs. "") then p4 := -1,-1,-1
 $    if (p5 .eqs. "LOCAL") then p5 := FALSE
 $    if (p5 .nes. "FALSE") then p5 := TRUE
 $
-$    show symbol p1
-$    show symbol p2
-$    show symbol p3
-$    show symbol p4
-$    show symbol p5
+$  show symbol p1
+$  show symbol p2
+$  show symbol p3
+$  show symbol p4
+$  show symbol p5
 $
 $    ! Verify that p3 and p4 have coordinates
 $    if (f$locate(",", p3) .eq. f$length(p3)) then goto terminate

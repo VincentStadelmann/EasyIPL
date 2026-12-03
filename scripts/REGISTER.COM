@@ -1,40 +1,40 @@
-$!************************* EZ_IPL *****************************************           
+$!************************* EZ_IPL *****************************************
 $!
 $! REGISTER.COM
 $!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2012.08.13
 $!  Copyright (c) 2011-2019 Vincent Stadelmann
-$!  Do not duplicate or distribute without written permission by author. 
+$!  Do not duplicate or distribute without written permission by author.
 $!
 $! DESCRIPTION:
-$!  Register an AIM to a reference AIM. Save transformation matrix and 
-$!  apply to AIM to generate registered image. 
-$!  Notes: 
+$!  Register an AIM to a reference AIM. Save transformation matrix and
+$!  Apply to AIM to generate registered image.
+$!  Notes:
 $!    - max iterations: 3000
-$!    - Minimalization method: Simplex, 
+$!    - Minimalization method: Simplex,
 $!    - For partial reg, GOBJs have to be applied first
-$!    - Registered file may be in a negative position, ie. will crash visualizer 
-$!    - A verif file is generated with pos > 0 for visualization 
+$!    - Registered file may be in a negative position, ie. will crash visualizer
+$!    - A verif file is generated with pos > 0 for visualization
 $!
 $!
 $! Parameters:
 $!   - tolerance: Stop criterion for the minimization procedure (eg. 0.01)
 $!   - minimum_correlation: Min. value for correlation coeff.   (eg. 0.5)
-$!   - orientation: 0=none; 1=masscenter; 2= masscenter+MoI; 
+$!   - orientation: 0=none; 1=masscenter; 2= masscenter+MoI;
 $!                  3=90 deg; 4=45 deg; 5=22.5 deg intervals
-$! 
+$!
 $! USAGE:
 $!   @ez:register 'aim_file' 'ref_file' 'tmat_file' 'reg_file' 'scaling' 'reg_params' 'interpol'
 $!
 $! PARAMETERS:
 $!  P1  : Input AIM file
-$!  P2  : Reference AIM file   
-$!  P3  : Output transormation matrix               
-$!  P4  : Output registered AIM    (if 'NONE' no output)           
-$!  P5* : Scaling sequence (coarse to fine)  (*10,4,1)  
+$!  P2  : Reference AIM file
+$!  P3  : Output transormation matrix
+$!  P4  : Output registered AIM    (if 'NONE' no output)
+$!  P5* : Scaling sequence (coarse to fine)  (*10,4,1)
 $!  P6* : Parameters:                        (*0.001,0.5,5)
-$!        format: tolerance,minimum_correlation,orientation
+$!        Format: tolerance,minimum_correlation,orientation
 $!  P7* : Interpolate ?                      (*true/false)
 $!
 $! EXAMPLE:
@@ -47,8 +47,8 @@ $!  2018.01.17 Vector format
 $!  2018.01.17 Test inputs
 $!  2019.03.18 EZ format
 $!  2023.03.18 Added option "NONE" for P4
-$! 
-$!***************************************************************************            
+$!
+$!***************************************************************************
 $!
 $ say = "write sys$output"
 $ say " "
@@ -67,7 +67,7 @@ $  if (p6 .eqs. "") then p6 = "0.001,0.5,5"
 $  if (p7 .eqs. "0") then p7 = "FALSE"
 $  if (p7 .nes. "FALSE") then p7 = "TRUE"
 $
-$  ! Interpolate is 0, 1 or 2, here we use only 0 and 1. 
+$  ! Interpolate is 0, 1 or 2, here we use only 0 and 1.
 $  if (p7 .eqs. "TRUE") then __t_interpol_opt := 1
 $  if (p7 .nes. "TRUE") then __t_interpol_opt := 0
 
@@ -76,16 +76,16 @@ $  __r_reg_verif = p1 - ".AIM" + "__reg__verif.aim"
 $
 $! Parsing
 $   @ez:vector__parse 'p5' __r_reg_scale
-$   if (__r_reg_scale__h .nes. "V") 
-$ 	then 
+$   if (__r_reg_scale__h .nes. "V")
+$   then
 $       say "!! WARNING: reg_scale (p5) wrongly defined: ''p5'"
 $       say "!! Using ""10,4,1"" instead... "
 $       @ez:vector__parse "10,4,1"  __r_reg_scale
 $   endif
 $
 $   @ez:vector__parse 'p6' __r_params
-$   if (__r_params__h .nes. "V") 
-$ 	then 
+$   if (__r_params__h .nes. "V")
+$   then
 $       say "!! Warning: reg_params (p6) wrongly defined: ''p6'"
 $       say "!! Using ""0.001,0.5,5"" instead... "
 $       @ez:vector__parse "0.001,0.5,5"  __r_params
@@ -93,9 +93,9 @@ $   endif
 $
 $! Write transform image or not?
 $  if (p4 .nes. "NONE")
-$    then 
+$    then
 $      __r_write_reg = "/write reg ''p4' "
-$    else 
+$    else
 $      __r_write_reg = "!! do not write reg file"
 $  endif
 $
@@ -117,7 +117,7 @@ $ ipl_batch
 /read
   -name                      ref
   -filename                  "P2
-  
+
 /register
   -in1                       ref
   -gobj_filename_in1         none
@@ -136,8 +136,8 @@ $ ipl_batch
   -min_method                1
   -object_func               1
   -max_nr_iter               3000
-  -output_option             2 
-  
+  -output_option             2
+
 /transform
   -in                        org
   -out                       reg
@@ -161,7 +161,7 @@ $ ipl_batch
   -compress_type           	 bin
   -version_020             	 true
 
-!! Write reg 
+!! Write reg
 "__r_write_reg 
 
  ..

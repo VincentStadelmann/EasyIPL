@@ -1,22 +1,22 @@
-$!************************* EZ_IPL *****************************************           
+$!************************* EZ_IPL *****************************************
 $!
 $! MASK_OFF.COM
-$! 
+$!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2016.03.04
 $!  Copyright (c) 2018 Vincent Stadelmann/EasyIPL
 $!  Do not duplicate or distribute without written permission by author.
-$! 
+$!
 $! DESCRIPTION:
-$!  Masks off an image with a mask. 
-$! 
+$!  Masks off an image with a mask.
+$!
 $! USAGE:
 $!  @ez:mask_off.com 'aim_file' 'mask_file' 'out_file' 'eval_logfile2'
 $!
 $! PARAMETERS:
 $!  P1  : Input AIM file
-$!  P2  : Input mask file  
-$!  P3  : Output file  
+$!  P2  : Input mask file
+$!  P3  : Output file
 $!  P4* : Log file             (*eval_logfile2)
 $!
 $! EXAMPLE:
@@ -30,9 +30,9 @@ $!  2017.11.13 Use get__geo and create_canvas to speed up
 $!  2018.12.06 EZ format, vector forms
 $!  2018.12.06 Re-order p3 & p4
 $!  2022.06.21 No loss of details: -curvature_smooth 5
-$!  2025.01.31 Include gobj masks. Delete tmp file.  
+$!  2025.01.31 Include gobj masks. Delete tmp file.
 $!
-$!***************************************************************************            
+$!***************************************************************************
 $
 $ say = "write sys$output"
 $ say "=========================================================="
@@ -45,10 +45,10 @@ $ if (p2 .eqs. "") then goto terminate
 $ if (p3 .eqs. "") then goto terminate
 $ if (p4 .eqs. "") then p4 = eval_logfile2
 $
-$ sh sym p1
-$ sh sym p2
-$ sh sym p3
-$ sh sym p4
+$  show symbol p1
+$  show symbol p2
+$  show symbol p3
+$  show symbol p4
 $
 $! If MASK is GOBJ convert to AIM
 $
@@ -66,22 +66,22 @@ $    IPL_BATCH
       -gobj_filename             "p2
       -output                    mask
       -peel_iter                 0
-  
+
      /write_v020
       -name                      mask
       -filename                  "__mff_gobj_converted_mask
       -compress_type             bin
       -version_020               true
-  
+
     ..
 $    p2 = __mff_gobj_converted_mask
-$    sh sym p2
+$  show symbol p2
 $ endif
 $
 $ __mff_tmp_mask = P1 - ".AIM" + "__MFF_TMP_MASK.GOBJ"
 $ sh sym __mff_tmp_mask
 $
-$ @ez:get_geometry.com  'p1' __mff 'p4' 
+$ @ez:get_geometry.com  'p1' __mff 'p4'
 $!
 $
 $ ipl_batch
@@ -89,7 +89,7 @@ $ ipl_batch
 /read
   -name                      in
   -filename                  "p1
-  
+
 /create_canvas
   -output                    bg
   -dim                       "__mff__dim__ipl
@@ -97,29 +97,29 @@ $ ipl_batch
   -pos                       "__mff__pos__ipl
   -el_size_mm                "__mff__els__ipl
   -type                      char
-  
+
 /set_value
   -input                     bg
   -value_object              127
-  -value_background          127 
-  
+  -value_background          127
+
 /read
   -name                      seg
   -filename                  "p2
- 
+
 /set_value
   -input                     seg
   -value_object              -127
   -value_background          0
-    
+
 /add_aims
-  	-input1                  seg
-  	-input2                  bg
-  	-output                  mask 
+    -input1                  seg
+    -input2                  bg
+    -output                  mask
 
 !! transform mask to gobj -> output will stay same size as input
-!! even is maskoff aim is larger... 
-	
+!! even is maskoff aim is larger...
+
 /togobj_from_aim
   -input                     mask
   -gobj_filename             "__mff_tmp_mask
@@ -131,12 +131,12 @@ $ ipl_batch
   -input_output              in
   -gobj_filename             "__mff_tmp_mask
   -peel_iter                 0
-   
+
 /write
   -name                      in
   -filename                  "p3
   -compress_type             bin
-  -version_020               true    
+  -version_020               true
 
 ..
 $

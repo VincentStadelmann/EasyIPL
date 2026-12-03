@@ -1,18 +1,18 @@
-$!**************************************************************************************************                        
+$!**************************************************************************************************
 $! VECTOR__CREATE_TRANSFORM_MATRIX.COM
-$! 2017.08.24 V. Stadelmann 
-$! 
+$! 2017.08.24 V. Stadelmann
+$!
 $! USAGE:
 $!  Makes a vector 'p1' from coordinates 'ux uy uz'
 $!  P1 : vector name
-$!  P2 : coord x 
-$!  P3 : coord y 
-$!  P4 : coord z 
+$!  P2 : coord x
+$!  P3 : coord y
+$!  P4 : coord z
 $!
 $! USAGE:
-$!   @'coms'vector__make.com  'vecname' 'vx' 'vy' 'vz'  
+$!   @'coms'vector__make.com  'vecname' 'vx' 'vy' 'vz'
 $!
-$!**************************************************************************************************                        
+$!**************************************************************************************************
 $!
 $ say = "write sys$output"
 $ say "  "
@@ -27,9 +27,9 @@ $
 $     say "!! Create transform matrix:"
 $     open/write output_file 'tmat_filename'
 $     write output_file "SCANCO TRANSFORMATION DATA VERSION: 10"
-$     write output_file "ROT_X:''tab'''rot_angle_x'"                      
-$     write output_file "ROT_Y:''tab'''rot_angle_y'"                      
-$     write output_file "ROT_Z:''tab'''rot_angle_z'"                      
+$     write output_file "ROT_X:''tab'''rot_angle_x'"
+$     write output_file "ROT_Y:''tab'''rot_angle_y'"
+$     write output_file "ROT_Z:''tab'''rot_angle_z'"
 $     write output_file "TRANSLATE:''tab'''Point_P_mm__ipl'"    !   O->P translation
 $     close output_file
 $     Say " "

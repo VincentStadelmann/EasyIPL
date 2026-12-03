@@ -1,27 +1,27 @@
-$!****************************************************************           
+$!****************************************************************
 $! GET_SURFACE.COM
 $! 2017.04.12
-$! 
+$!
 $! USAGE:
 $!  @'scripts_dir'get_surface.com	'aim_filename' 'log_filename' 'skip'
-$!****************************************************************            
+$!****************************************************************
 $!
 $ say = "write sys$output"
 $ say "=========================================================="
 $ say "!! GET_SURFACE.COM:	"
 $ say "=========================================================="
 $!
-$ show symbol p1
-$ show symbol p2
-$ show symbol p3
-$ show symbol p4
+$  show symbol p1
+$  show symbol p2
+$  show symbol p3
+$  show symbol p4
 $!
 $ if p3 .eqs. "" then p3 = "0"
 $ if p3 .eqs. "0" then skip := ""
 $ if p3 .nes. "0" then skip := "/skip=''p3'"
 $!
 $ sh sym skip
-$! goto search
+$! Goto search
 $!
 $ IPL_BATCH
 
@@ -56,20 +56,20 @@ $ IPL_BATCH
   -scale_image               0.700000
   -edges                     false
   -nr_views                  0
-	
-..	
+
+..
 $! Extract dimensions from logfile
 $ search:
 $ set output_rate=00:00:01
-$ wait 00:00:02 
+$ wait 00:00:02
 $!
 $! Search for S
 $ pipe search 'p2' "!> S         =" 'skip'| (read sys$pipe line ; define/job/nolog line_log &line)
 $ line_sym = f$trnlnm("line_log")
 $ aimsurf = line_sym - "!> S         ="
-$ aimsurf = f$edit(aimsurf,"trim,compress")  
+$ aimsurf = f$edit(aimsurf,"trim,compress")
 $ aim_surf == f$element(0," ",aimsurf)
 $ say "!! AIM surface: ''aim_surf' "
-$ say "!! GET_SURFACE.COM: completed "   
+$ say "!! GET_SURFACE.COM: completed "
 $ say "=========================================================="
 $ exit

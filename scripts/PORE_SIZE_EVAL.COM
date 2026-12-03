@@ -1,21 +1,21 @@
-$!      
-$!         _/_/_/  _/_/_/    _/        
-$!          _/    _/    _/  _/           Image Processing Language  
-$!         _/    _/_/_/    _/ 
-$!        _/    _/        _/             
+$!
+$!         _/_/_/  _/_/_/    _/
+$!          _/    _/    _/  _/           Image Processing Language
+$!         _/    _/_/_/    _/
+$!        _/    _/        _/
 $!     _/_/_/  _/        _/_/_/_/        Lisa Falco, Scanco Medical
-$!        
+$!
 $!  IPL Batch Scanco
 $!
 $!  Segmentation with gauss filter and thresholding.
-$!  Inverses a segmented image, uses cl_nr to remove unwanted pores 
-$!  and then a cl_image to get the pore size distribution.
+$!  Inverses a segmented image, uses cl_nr to remove unwanted pores
+$!  And then a cl_image to get the pore size distribution.
 $ ON ERROR THEN EXIT
 $ IPL_BATCH
 
 !/db_scanco_activate true
 
-! 
+!
 ! extract VOI from ISQ
 !
 
@@ -61,7 +61,6 @@ $ IPL_BATCH
 /write  seg    "ipl_segaim
   -compress  bin
 
-
 ! Invert the segmented image, voids now become solid objects
 
 /invert_ow
@@ -69,7 +68,7 @@ $ IPL_BATCH
   -gobj_filename             gobj_from_log
   -peel_iter                 -1
 
-! Select only solid objects between an upper and lower threshold using 
+! Select only solid objects between an upper and lower threshold using
 ! component labelling
 
 /cl_nr_extract
@@ -79,7 +78,7 @@ $ IPL_BATCH
   -max_number                "ipl_misc1_1
   -value_in_range            "ipl_misc1_2
 
-! Use component labelling to create a histogram of the sizes of the remaining 
+! Use component labelling to create a histogram of the sizes of the remaining
 ! object and an image where the objects  are colored according to their size
 
 /cl_image
@@ -87,12 +86,10 @@ $ IPL_BATCH
   -output                    cli
   -histofile_or_screentab    "ipl_fname0
 
-
-! Write the colorcoded image 
+! Write the colorcoded image
 
 /write  cli    "ipl_fname1
   -compress  bin
-
 
 ..
 $ EXIT

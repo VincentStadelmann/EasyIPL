@@ -1,16 +1,16 @@
-$!************************* EZ_IPL *****************************************           
+$!************************* EZ_IPL *****************************************
 $!
 $! COMPUTE_MOMENT2D.COM
 $!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2015.04.05
 $!  Copyright (c) 2011-2018 Vincent Stadelmann
-$!  Do not duplicate or distribute without written permission by author. 
+$!  Do not duplicate or distribute without written permission by author.
 $!
 $! DESCRIPTION:
-$!  Compute moment of inertia of a segmented object slice by slice into 
-$!  a text file. 
-$! 
+$!  Compute moment of inertia of a segmented object slice by slice into
+$!  A text file.
+$!
 $! USAGE:
 $!  @ez:compute_moment2d 'aim_file' 'output_file*' 'gobj_file*' 'peel*' 'rot*'
 $!
@@ -30,8 +30,8 @@ $!  2015.04.05 V Stadelmann
 $!  2017.07.03 VS fixed mean2 with seg_gobj_filename mask
 $!  2017.07.20 VS voxgobj instead of vox
 $!  2019.09.03 VS EZ format
-$! 
-$!***************************************************************************            
+$!
+$!***************************************************************************
 $!
 $ say = "write sys$output"
 $ say " "
@@ -51,7 +51,7 @@ $  show symbol p3
 $  show symbol p4
 $  show symbol p5
 $
-$ 	ipl_batch
+$   ipl_batch
 
 /read
   -name                      in

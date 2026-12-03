@@ -1,28 +1,28 @@
-$!************************* EZ_IPL *****************************************           
+$!************************* EZ_IPL *****************************************
 $!
 $! GET_ISQ_HEADER.COM
 $!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2011.09.20
 $!  Copyright (c) 2011-2018 Vincent Stadelmann
-$!  Do not duplicate or distribute without written permission by author. 
+$!  Do not duplicate or distribute without written permission by author.
 $!
 $! DESCRIPTION:
 $!  Get SampleNo, MeasNo, SampleName, Dimensions, "
 $!  Voxel size, ...	from ISQ file"
-$! 
+$!
 $! USAGE:
-$!  @ez:get_isq_header.com	'isq_filename'  variable_out 
+$!  @ez:get_isq_header.com	'isq_filename'  variable_out
 $!
 $! PARAMETERS:
 $!  P1  : Input iSQ file
 $!  P2* : variable out          (*isq)
 $!
 $! EXAMPLE:
-$!  Get the sample name of image.isq into the variable export_filename 
+$!  Get the sample name of image.isq into the variable export_filename
 $!  (format usable for a filename), using default logfile
 $!   @ez:get_isq_header.com	 'isq_filename'  isq
-$!   export_filename = isq__samp_namet
+$!   Export_filename = isq__samp_namet
 $!
 $! VERSION HISTORY:
 $!  2017.10.31 __ notations
@@ -31,8 +31,8 @@ $!  2017.11.22 Remove skips since it is based on pipe
 $!  2018.10.25 NONE not an option for variable name
 $!  2018.10.25 Removed logfile from params
 $!  2018.10.26 EZ format
-$! 
-$!***************************************************************************            
+$!
+$!***************************************************************************
 $!
 $ say = "write sys$output"
 $ say " "
@@ -43,14 +43,14 @@ $!*
 $
 $ if (p1 .eqs. "") then goto terminate
 $ if (p2 .eqs. "") then p2 = "isq"
-$ show symbol p1
-$ show symbol p2
+$  show symbol p1
+$  show symbol p2
 $ if (f$search(p1) .eqs. "") then goto file_not_found
 $
 $! Prepare output variable name
 $ if (f$edit(p2, "upcase") .eqs. "NONE") then p2 = ""
 $ if (p2 .eqs. "")
-$   then 
+$   then
 $     __gih_var_name = ""
 $   else
 $     __gih_var_name := 'p2'__
@@ -74,7 +74,7 @@ $  __gih_dim_x = f$element(0, " ", __gih_dim_x)
 $  __gih_dim_y = f$element(0, " ", __gih_dim_y)
 $  __gih_dim_z = f$element(0, " ", __gih_dim_z)
 $  __gih_vx_size = f$element(0, " ", __gih_vx_size) ! voxel size in um
-$   icalc '__gih_vx_size' / 1000                    
+$   icalc '__gih_vx_size' / 1000
 $   __gih_voxel_size = icalc_out                    ! voxel size in mm
 $
 $!
@@ -90,8 +90,8 @@ $!
 $   sh sym '__gih_var_name'*
 $
 $ subroutines:
-$!==========================================================            
-$! Subroutine trim_text adapted from Tomi Koller 
+$!==========================================================
+$! Subroutine trim_text adapted from Tomi Koller
 $ TRIM_TEXT: SUBROUTINE
 $   __TT_SPEC = "_"
 $   __TT_TEMP = f$edit(P1, "trim,compress")
@@ -111,8 +111,8 @@ $    I = I + 1
 $    IF (I .LT. LEN) THEN GOTO START
 $   'P2' :== '__TT_TEMP'
 $ ENDSUBROUTINE
-$!==========================================================  
-$! Subroutine pipe ct_header 
+$!==========================================================
+$! Subroutine pipe ct_header
 $ PIPE_CTHEADER: SUBROUTINE
 $   __pch_isq  = p1
 $   __pch_text = p2
@@ -120,15 +120,15 @@ $   __pch_sym  = p3
 $   pipe ctheader '__pch_isq' | search sys$pipe "''__pch_text'" | (read sys$input line ; define/job/nolog line_log &line)
 $   '__pch_sym' == f$edit(f$trnlnm("line_log") - "''__pch_text'", "trim,compress")
 $ ENDSUBROUTINE
-$!==========================================================            
+$!==========================================================
 $ goto complete
-$  
+$
 $ file_not_found:
 $ say "  "
 $ say "!! "
 $ say "!! ERROR:  ISQ file not found"
 $ say "!! "
-$ 
+$
 $ complete:
 $ say "  "
 $! #

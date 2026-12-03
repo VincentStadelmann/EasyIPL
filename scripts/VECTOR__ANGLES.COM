@@ -1,12 +1,12 @@
-$!************************* EZ_IPL *****************************************    
-$!       
+$!************************* EZ_IPL *****************************************
+$!
 $! VECTOR__ANGLES.COM
 $!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2017.08.24
 $!  Copyright (c) 2018 Vincent Stadelmann/EasyIPL
 $!  Do not duplicate or distribute without written permission by author.
-$! 
+$!
 $! DESCRIPTION:
 $!  Get the angles of a vector against X Y Z axes
 $!
@@ -23,36 +23,36 @@ $!  2018.10.22 EZ Format
 $!  2018.11.20 New attributes
 $!  2018.11.21 Icalc_nolog
 $!
-$!***************************************************************************                    
+$!***************************************************************************
 $
-$  @ez:vector__init.com 
-$!**************************************************************************************************                        
+$  @ez:vector__init.com
+$!**************************************************************************************************
 $! VECTOR__ANGLES.COM
-$! 2017.08.24 V. Stadelmann 
-$! 
+$! 2017.08.24 V. Stadelmann
+$!
 $! DESCRIPTION:
 $!  Get the angles of a vector against X Y Z axes
 $!  P1 : vector U (ux.uy.uz)
-$!  P2 : angles vector 
+$!  P2 : angles vector
 $!
 $! USAGE:
 $!   @ez:vector__angles.com	'ux.uy.uz' 'vec_angles*'
-$!**************************************************************************************************                        
+$!**************************************************************************************************
 $!
 $ say = "write sys$output"
 $ say "  "
-$! say "=========================================================="
+$! Say "=========================================================="
 $ say "!! VECTOR__ANGLES.COM:  "
-$! say "=========================================================="
+$! Say "=========================================================="
 $!
-$  @ez:vector__init.com 
+$  @ez:vector__init.com
 $!
 $  if (p1 .eqs. "") then goto terminate
 $  if (p2 .eqs. "") then goto terminate
 $!
-$  @ez:vector__parse.com  'p1' __va_u 
+$  @ez:vector__parse.com  'p1' __va_u
 $  if (__va_u__h .nes. "V") then goto terminate1
-$  
+$
 $  ! Compute angles: "
 $  !    alpha = acos(u_1/||u||)
 $  !    beta  = acos(u_2/||u||)
@@ -69,9 +69,9 @@ $   gamma = icalc_out
 $
 $   @ez:vector__make.com  'p2' 'alpha' 'beta' 'gamma'
 $!
-$! say "!! VECTOR__ANGLES.COM:	Completed "
-$! say "==========================================================" 
-$ exit 
+$! Say "!! VECTOR__ANGLES.COM:	Completed "
+$! Say "=========================================================="
+$ exit
 $!
 $
 $ terminate:
@@ -81,7 +81,7 @@ $
 $ terminate1:
 $   say "  "
 $   say "!! VECTOR__ANGLES Error: invalid parameters"
-$   sh sym p1
-$   sh sym p2
-$   sh sym p3
+$  show symbol p1
+$  show symbol p2
+$  show symbol p3
 $   exit

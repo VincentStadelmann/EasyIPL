@@ -1,15 +1,15 @@
-$!************************* EZ_IPL *****************************************           
+$!************************* EZ_IPL *****************************************
 $!
 $! HISTOGRAM.COM
 $!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2018.02.02
 $!  Copyright (c) 2011-2019 Vincent Stadelmann
-$!  Do not duplicate or distribute without written permission by author. 
+$!  Do not duplicate or distribute without written permission by author.
 $!
 $! DESCRIPTION:
 $!  Compute image histogram within ROI
-$! 
+$!
 $! USAGE:
 $!  @ez:histogram 'aim_file' 'histo_file' 'gobj*' 'zeros*' 'bins*' 'unit*'
 $!
@@ -30,7 +30,7 @@ $!       7: mm (thickness maps, note:min & max_val in voxels)
 $!
 $! EXAMPLE:
 $!  Compute a histogram of scan.aim inside roi.gobj, excluding zero values
-$!  and using automatic bins with native values
+$!  And using automatic bins with native values
 $!  @ez:histogram scan.aim scan_histogram.txt roi.gobj false -1,-1,-1 5
 $!
 $! VERSION HISTORY:
@@ -38,8 +38,8 @@ $!  2015.04.05 V Stadelmann
 $!  2017.07.03 VS fixed mean2 with __tmp_seg_gobj_file mask
 $!  2017.07.20 VS voxgobj instead of vox
 $!  2018.12.09 EZ format
-$! 
-$!***************************************************************************            
+$!
+$!***************************************************************************
 $!
 $ say = "write sys$output"
 $ say " "
@@ -48,51 +48,51 @@ $ say "!! HISTOGRAM.COM: "
 $ say "=========================================================="
 $!*
 $
-$  	if (p1 .eqs. "") then goto terminate
-$  	if (p2 .eqs. "") then goto terminate
-$  	if (p3 .eqs. "") then p3 = "NONE"
-$  	if (p3 .eqs. "0") then p3 = "NONE"
-$  	if (p4 .eqs. "") then p4 = "TRUE"
-$  	if (p4 .eqs. "1") then p4 = "TRUE"
-$  	if (p4 .eqs. "T") then p4 = "TRUE"
-$  	if (p4 .eqs. "0") then p4 = "FALSE"
-$  	if (p4 .eqs. "F") then p4 = "FALSE"
-$  	if (p4 .nes. "TRUE" .and. p4 .nes. "FALSE") then p4 = "TRUE"
-$  	if (p5 .eqs. "") then p5 = "-1.0,-1.0,-1"
-$  	if (p6 .eqs. "") then p6 = "0"
-$ 	call is_in_list 'p6' 0,1,2,3,4,5,6,7 __h_unit_check
-$  	if (__h_unit_check .eqs. "FALSE") then p6 = "0"
+$   if (p1 .eqs. "") then goto terminate
+$   if (p2 .eqs. "") then goto terminate
+$   if (p3 .eqs. "") then p3 = "NONE"
+$   if (p3 .eqs. "0") then p3 = "NONE"
+$   if (p4 .eqs. "") then p4 = "TRUE"
+$   if (p4 .eqs. "1") then p4 = "TRUE"
+$   if (p4 .eqs. "T") then p4 = "TRUE"
+$   if (p4 .eqs. "0") then p4 = "FALSE"
+$   if (p4 .eqs. "F") then p4 = "FALSE"
+$   if (p4 .nes. "TRUE" .and. p4 .nes. "FALSE") then p4 = "TRUE"
+$   if (p5 .eqs. "") then p5 = "-1.0,-1.0,-1"
+$   if (p6 .eqs. "") then p6 = "0"
+$   call is_in_list 'p6' 0,1,2,3,4,5,6,7 __h_unit_check
+$   if (__h_unit_check .eqs. "FALSE") then p6 = "0"
 $
-$   show symbol p1 
-$   show symbol p2 
-$   show symbol p3 
-$   show symbol p4
-$   show symbol p5
-$   show symbol p6
+$  show symbol p1
+$  show symbol p2
+$  show symbol p3
+$  show symbol p4
+$  show symbol p5
+$  show symbol p6
 $
 $! Check if p5 is a vector
 $   @ez:vector__parse 'p5' __h_bins
-$   if (__h_bins__h .nes. "V") then goto terminate 
+$   if (__h_bins__h .nes. "V") then goto terminate
 $
 $   if p3 .eqs. "NONE" then goto __h_nogobj
 $
 $!===========================
 $ GET_LIST_LENGTH: SUBROUTINE
-$! usage:
-$! 	call get_list_length list_length_symbol "e1,e2,e3,..."
-$! or
-$! 	call get_list_length list_length_symbol 'list_symbol'
+$! Usage:
+$! 	Call get_list_length list_length_symbol "e1,e2,e3,..."
+$! Or
+$! 	Call get_list_length list_length_symbol 'list_symbol'
 $!
 $ if (p2 .eqs. "")  then len = 0
 $ if (p2 .nes. "")  then len = f$length(p2)
 $ if (p2 .eqs. ",") then len = 0
 $
 $ j = 0
-$ if (len .gt. 0) 
-$   then 
+$ if (len .gt. 0)
+$   then
 $     get_list_length_j_loop_start:
 $       el_j = f$element(j,",","''p2'")
-$       if ("''el_j'" .eqs. ",") then goto get_list_length_j_loop_exit 
+$       if ("''el_j'" .eqs. ",") then goto get_list_length_j_loop_exit
 $       j = j + 1
 $       if (j .le. len) then goto get_list_length_j_loop_start
 $ endif
@@ -103,8 +103,8 @@ $
 $ endsubroutine
 $!===========================
 $ IS_IN_LIST: SUBROUTINE
-$! usage:
-$! 	call is_in_list 'item_symbol' 'list_symbol' 'boolean_out_symbol'
+$! Usage:
+$! 	Call is_in_list 'item_symbol' 'list_symbol' 'boolean_out_symbol'
 $!
 $ if (p1 .eqs. "")  then __return = "FALSE"
 $ if (p2 .eqs. "")  then __return = "FALSE"
@@ -115,13 +115,13 @@ $
 $ __return = "FALSE"
 $ call get_list_length __list_length 'p2'
 $ !sh sym __list_length
-$ if (__list_length .gt. 0) 
-$   then 
+$ if (__list_length .gt. 0)
+$   then
 $     __j = 0
 $     is_in_list_j_loop_start:
 $       __el_j = f$element(__j,",",p2)
 $      ! sh sym __el_j
-$       if (p1 .eqs. __el_j) then __return = "TRUE" 
+$       if (p1 .eqs. __el_j) then __return = "TRUE"
 $       ! sh sym __return
 $       __j = __j + 1
 $       if (__j .le. __list_length) then goto is_in_list_j_loop_start
@@ -146,7 +146,7 @@ $ IPL_BATCH
   -input_output              in
   -gobj_filename             "P3
   -peel_iter                 0
-  
+
 /bounding_box_cut
   -input                     in
   -output                    out
@@ -163,7 +163,6 @@ $ IPL_BATCH
   -count_zeros               "p4
   -unit                      "p6
 
-  
 ..
 $ goto __h_completed
 $
@@ -184,7 +183,7 @@ $ IPL_BATCH
   -dt_type                   auto
   -count_zeros               "p4
   -unit                      "p6
-  
+
 ..
 $
 $ __h_completed:

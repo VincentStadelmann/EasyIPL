@@ -1,16 +1,16 @@
-$!************************* EZ_IPL *****************************************           
+$!************************* EZ_IPL *****************************************
 $!
 $! COMPUTE_TRAB.COM
 $!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2015.04.05
 $!  Copyright (c) 2011-2022 Vincent Stadelmann
-$!  Do not duplicate or distribute without written permission by author. 
+$!  Do not duplicate or distribute without written permission by author.
 $!
 $! DESCRIPTION:
 $!  Adapted from the original SCANCO Trabo Morpho script
 $!  Compute VOX/TRI/DT BV, BV/TV, Mean1, Mean2 & microstructure
-$! 
+$!
 $! USAGE:
 $!  @ez:compute_trab.com 'aim_file' 'seg_file' 'gobj_file'
 $!
@@ -21,7 +21,7 @@ $!  P3  : ROI GOBJ file
 $!
 $! EXAMPLE:
 $!  Compute trabecular measurements for seg.aim within roi.gobj
-$!  using image.aim as the grayscale input
+$!  Using image.aim as the grayscale input
 $!  @ez:compute_trab image.aim seg.aim roi.gobj
 $!
 $! VERSION HISTORY:
@@ -29,8 +29,8 @@ $!  2015.04.05 V Stadelmann
 $!  2017.07.03 VS fixed mean2 with seg_gobj_filename mask
 $!  2017.07.20 VS voxgobj instead of vox
 $!  2022.06.10 Cleaned up and EZ format
-$! 
-$!***************************************************************************            
+$!
+$!***************************************************************************
 $!
 $ say = "write sys$output"
 $ say " "
@@ -43,9 +43,9 @@ $ if (p1 .eqs. "") then goto terminate
 $ if (p2 .eqs. "") then goto terminate
 $ if (p3 .eqs. "") then goto terminate
 $
-$ show symbol p1
-$ show symbol p2
-$ show symbol p3
+$  show symbol p1
+$  show symbol p2
+$  show symbol p3
 $
 $ sp_filename     = p1 - ".AIM" + "_DT.AIM"
 $ th_filename     = p2 - ".AIM" + "_TH.AIM"
@@ -53,12 +53,12 @@ $ spres_filename  = p1 - ".AIM" + "_DT.TXT"
 $ thres_filename  = p2 - ".AIM" + "_TH.TXT"
 $ matres_filename = p2 - ".AIM" + "_1-OVER-N.TXT"
 $
-$! update skip tags
-$! update get__volume_skip for compatibility with get_vox.com:
+$! Update skip tags
+$! Update get__volume_skip for compatibility with get_vox.com:
 $   if ("''get__volume_skip'" .eqs. "") then get__volume_skip == 0
 $   get__volume_skip == get__volume_skip + 1
 $
-$! update get__tri_skip for compatibility with get_tri, get_tri_svth, ...
+$! Update get__tri_skip for compatibility with get_tri, get_tri_svth, ...
 $   if ("''get__tri_skip'" .eqs. "") then get__tri_skip == 0
 $   get__tri_skip == get__tri_skip + 1
 $
@@ -66,19 +66,19 @@ $!
 $   seg_mask_filename = p3 - ".GOBJ" + "_CB_TMP.AIM"
 $   show symbol seg_mask_filename
 $!
-$ 	ipl_batch
+$   ipl_batch
 
 /read
   -name                      org
   -filename    				 "p1
 
-/read 
+/read
   -name                      seg
   -filename    				 "p2
-  
+
 /db_scanco_activate true
 /db_clear_eval org
-/db_calib_unit_fill seg 
+/db_calib_unit_fill seg
 
 ! tmp mask for tissue density
 /gobj
@@ -97,7 +97,7 @@ $ 	ipl_batch
 /vox_scanco_param
   -input                     seg
 
-! Apparent density 
+! Apparent density
 /voxgobj_scanco_param
   -input                     org
   -gobj_filename             "p3
@@ -153,8 +153,8 @@ $ 	ipl_batch
   -compress_type             bin
   -version_020               true
 
-/db_set_mean_accur 
-  -input                     seg 
+/db_set_mean_accur
+  -input                     seg
   -region_number             1
   -param_code                1
   -min_number_pixels         6
@@ -186,11 +186,11 @@ $ 	ipl_batch
   -histofile_or_screen       "matres_filename
 ..
 $!
-$ 	delete 'seg_mask_filename';*
+$   delete 'seg_mask_filename';*
 $!#
-$ 	say "!! COMPUTE_TRAB.COM: Completed "
-$ 	say "=========================================================="
-$ 	exit
+$   say "!! COMPUTE_TRAB.COM: Completed "
+$   say "=========================================================="
+$   exit
 $
 $ terminate:
 $  @ez:helper COMPUTE_TRAB.COM

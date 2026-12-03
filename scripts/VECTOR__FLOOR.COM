@@ -1,12 +1,12 @@
-$!************************* EZ_IPL *****************************************    
-$!       
+$!************************* EZ_IPL *****************************************
+$!
 $! VECTOR__FLOOR.COM
 $!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2017.08.23
 $!  Copyright (c) 2018 Vincent Stadelmann/EasyIPL
 $!  Do not duplicate or distribute without written permission by author.
-$! 
+$!
 $! DESCRIPTION:
 $!  Floors each coordinate to next integer
 $!
@@ -22,14 +22,14 @@ $!  2018.10.22 EZ Format
 $!  2018.11.20 New attributes
 $!  2018.11.21 Icalc_nolog
 $!
-$!***************************************************************************            
+$!***************************************************************************
 $
-$  @ez:vector__init.com 
+$  @ez:vector__init.com
 $
 $  say "  "
-$! say "=========================================================="
+$! Say "=========================================================="
 $  say "!! VECTOR__FLOOR.COM:  "
-$! say "=========================================================="
+$! Say "=========================================================="
 $
 $  if (p1 .eqs. "") then goto terminate
 $  if (p2 .eqs. "") then goto terminate
@@ -37,7 +37,7 @@ $
 $  show symbol p1
 $  show symbol p2
 $
-$  @ez:vector__parse.com  'p1' __vf_u 
+$  @ez:vector__parse.com  'p1' __vf_u
 $
 $! Compute floor of each coordinate
 $      ic_nolog
@@ -52,10 +52,10 @@ $   __vf_f__3 = icalc_out
 $
 $   @ez:vector__make.com  'p2' '__vf_f__1' '__vf_f__2' '__vf_f__3'
 $
-$! say "  "
-$! say "!! VECTOR__FLOOR.COM:	Completed "
-$! say "==========================================================" 
-$ exit 
+$! Say "  "
+$! Say "!! VECTOR__FLOOR.COM:	Completed "
+$! Say "=========================================================="
+$ exit
 $
 $ terminate:
 $   @ez:helper VECTOR__FLOOR

@@ -1,12 +1,12 @@
-$!************************* EZ_IPL *****************************************    
-$!       
+$!************************* EZ_IPL *****************************************
+$!
 $! VECTOR__CROSS_PRODUCT.COM
 $!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2017.07.10
 $!  Copyright (c) 2018 Vincent Stadelmann/EasyIPL
 $!  Do not duplicate or distribute without written permission by author.
-$! 
+$!
 $! DESCRIPTION:
 $!  Computes the cross product  U X V
 $!
@@ -25,25 +25,25 @@ $!  2018.10.22 EZ Format
 $!  2018.11.20 New attributes
 $!  2018.11.21 Icalc_nolog
 $!
-$!***************************************************************************                    
+$!***************************************************************************
 $
-$  @ez:vector__init.com 
+$  @ez:vector__init.com
 $
 $ say "  "
-$! say "=========================================================="
+$! Say "=========================================================="
 $ say "!! VECTOR__CROSS_PRODUCT.COM:  "
-$! say "=========================================================="                    
+$! Say "=========================================================="
 $
 $  if (p1 .eqs. "") then goto terminate
 $  if (p2 .eqs. "") then goto terminate
 $  if (p3 .eqs. "") then goto terminate
 $
-$!  show symbol p1
-$!  show symbol p2
-$!  show symbol p3
+$!  Show symbol p1
+$!  Show symbol p2
+$!  Show symbol p3
 $
-$  @ez:vector__parse.com  'p1' __vcp_u 
-$  @ez:vector__parse.com  'p2' __vcp_v 
+$  @ez:vector__parse.com  'p1' __vcp_u
+$  @ez:vector__parse.com  'p2' __vcp_v
 $  if (__vcp_u__h .nes. "V") then goto terminate1
 $  if (__vcp_v__h .nes. "V") then goto terminate1
 $!
@@ -62,8 +62,8 @@ $   @ez:vector__make.com  'p3' '__vcp_w__1' '__vcp_w__2' '__vcp_w__3'
 $
 $ !say "  "
 $ !say "!! VECTOR__CROSS_PRODUCT.COM:	Completed "
-$ !say "==========================================================" 
-$ exit 
+$ !say "=========================================================="
+$ exit
 $!
 $ terminate:
 $   @ez:helper VECTOR__CROSS_PRODUCT
@@ -72,7 +72,7 @@ $!
 $ terminate1:
 $   say "  "
 $   say "!! VECTOR__CROSS_PRODUCT Error: invalid parameters"
-$   sh sym p1
-$   sh sym p2
-$   sh sym p3
+$  show symbol p1
+$  show symbol p2
+$  show symbol p3
 $   exit

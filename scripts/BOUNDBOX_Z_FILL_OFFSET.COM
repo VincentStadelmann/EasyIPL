@@ -1,15 +1,15 @@
-$!************************* EZ_IPL *****************************************           
+$!************************* EZ_IPL *****************************************
 $!
 $! BOUNDBOX_Z_FILL_OFFSET.COM
 $!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2016.06.07
 $!  Copyright (c) 2018 Vincent Stadelmann/EasyIPL
-$!  Do not duplicate or distribute without written permission by author. 
-$! 
+$!  Do not duplicate or distribute without written permission by author.
+$!
 $! DESCRIPTION:
-$!  Crops image in Z, add a border and fills the border 
-$!  with copies of limit slices
+$!  Crops image in Z, add a border and fills the border
+$!  With copies of limit slices
 $!
 $! USAGE:
 $!  @ez:boundbox_z_fill_offset.com	'in_file' 'out_file' 'border_z'
@@ -18,12 +18,12 @@ $! PARAMETERS:
 $!  P1 : Input AIM file
 $!  P2 : Output AIM file
 $!  P3 : Z border (*0)
-$! 
+$!
 $! VERSION HISTORY:
 $!  2016.06.06 Modified from BOUNDBOX.COM
 $!  2018.10.19 EZ Format
 $!
-$!***************************************************************************            
+$!***************************************************************************
 $!
 $ say = "write sys$output"
 $ say " "
@@ -36,9 +36,9 @@ $ if (p1 .eqs. "") then goto terminate
 $ if (p2 .eqs. "") then goto terminate
 $ if (p3 .eqs. "") then p3 = 0
 $
-$ show symbol p1 
-$ show symbol p2 
-$ show symbol p3 
+$  show symbol p1
+$  show symbol p2
+$  show symbol p3
 $!
 $ IPL_BATCH
 
@@ -70,8 +70,8 @@ $ IPL_BATCH
   -add_offset                0 0 "p3
 
 /fill_offset_duplicate
-  -input                     out  
-  
+  -input                     out
+
 /write_v020
   -name                      out
   -filename                  "p2

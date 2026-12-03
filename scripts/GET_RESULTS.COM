@@ -1,15 +1,15 @@
-$!************************* EZ_IPL *****************************************           
+$!************************* EZ_IPL *****************************************
 $!
 $! GET_RESULTS.COM
 $!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2012.01.10
 $!  Copyright (c) 2011-2018 Vincent Stadelmann
-$!  Do not duplicate or distribute without written permission by author. 
+$!  Do not duplicate or distribute without written permission by author.
 $!
 $! DESCRIPTION:
 $!  Fills in result sheet with data from database and active dcl variables
-$! 
+$!
 $! USAGE:
 $!  @ez:get_results 'aim_file' 'results_file' 'template' 'dcl_variables' 'measno'
 $!
@@ -17,12 +17,12 @@ $! PARAMETERS:
 $!  P1  : Input AIM file
 $!  P2  : Output results file
 $!  P3* : Template file
-$!  P4* : Additional DCL variables to export 
-$!  P5* : MeasNo force measno 
+$!  P4* : Additional DCL variables to export
+$!  P5* : MeasNo force measno
 $!
 $! EXAMPLE:
 $!  Export database results for scan.aim using the standard results template
-$!  and write them to scan_results.txt
+$!  And write them to scan_results.txt
 $!  @ez:get_results scan.aim scan_results.txt
 $!
 $! VERSION HISTORY:
@@ -30,8 +30,8 @@ $!  2012.01.10 Adapted from on HELEN BUIE's extract_result.com (Oct. 2010)
 $!  2017.07.20 P3 FOR TEMPLATE
 $!  2017.11.07 EDIT/TPU -> EDIT/EDT no need for GSR template
 $!  2018.01.17 P5: MeasNo -> force MeasNo when working with re-imported data
-$! 
-$!***************************************************************************            
+$!
+$!***************************************************************************
 $!
 $ say = "write sys$output"
 $ set output_rate=00:00:01
@@ -51,7 +51,7 @@ $    goto terminate
 $ endif
 $!
 $ p1 = p1 - f$parse(p1,,,"version")
-$ checkaim = f$extract(f$length(p1)-3,3,p1)       
+$ checkaim = f$extract(f$length(p1)-3,3,p1)
 $ if (checkaim .nes. "AIM" )
 $  then
 $    say "!! ERROR:  input file not an AIM"
@@ -65,11 +65,11 @@ $    say "!! ERROR:  template file does not exist."
 $    goto terminate
 $ endif
 $
-$ sh sym p1
-$ sh sym p2
-$ sh sym p3
-$ sh sym p4
-$ sh sym p5
+$  show symbol p1
+$  show symbol p2
+$  show symbol p3
+$  show symbol p4
+$  show symbol p5
 $
 $! DEFINE REQUIRED PARAMETERS
 $  __aim_file       = p1
@@ -100,16 +100,16 @@ $    meas_no = f$edit(meas_no,"trim,compress")
 $  endif
 $  sh sym meas_no
 $  if (meas_no .eqs. "")
-$   then 
+$   then
 $     say "!! Error:  could not get measurement number."
-$     goto terminate 
+$     goto terminate
 $  endif
 $
 $! Copy header file if result file not found
 $   open/write outfile '__command_file'
 $   write outfile "$ say = ""write sys$output"" "
 $
-$   ! Reading out 3d result database 
+$   ! Reading out 3d result database
 $   write outfile "$ if f$search(""''__d3result_all'"") .eqs. """" "
 $   write outfile "$ then"
 $   write outfile "$   open/read input_file ''p3'"
@@ -118,7 +118,7 @@ $   write outfile "$   close input_file
 $   write outfile "$   open/write output_file ''__d3result_all'"
 $   write outfile "$   write/symbol output_file data_line"
 $   write outfile "$   close output_file"
-$   write outfile "$ endif"    
+$   write outfile "$ endif"
 $
 $! Extract new result
 $   write outfile "$ uct_list"
@@ -132,7 +132,7 @@ $! Replace variables in __d3result
 $   if (p4 .eqs. "") then goto __export_results
 $   call get_list_length n_vars '__var_list'
 $   sh sym n_vars
-$   if (n_vars .gt. 0) 
+$   if (n_vars .gt. 0)
 $    then
 $   ! Loop through var_i to create the replacements list
 $       i = 0
@@ -144,16 +144,16 @@ $         write outfile "$ write sys$output ""  ''i' var_''i': ''var_i'  ""  "
 $         write outfile "$ if f$type(''var_i') .eqs. """" then ''var_i' == ""-"" "
 $         write outfile "$ edt_''i' := substitute/||''var_i'||/''var_i_str'/whole "
 $         write outfile "$ write/symbol edtfile edt_''i' "
-$ 	      i = i + 1
-$ 	      if (i .lt. n_vars) then goto loop_edt
+$         i = i + 1
+$         if (i .lt. n_vars) then goto loop_edt
 $!
-$       write outfile "$ write edtfile ""exit/save"" " 
-$       write outfile "$ close edtfile " 
+$       write outfile "$ write edtfile ""exit/save"" "
+$       write outfile "$ close edtfile "
 $      ! Replace values in spreadsheet one-liner
-$       write outfile "$ edit/edt/nojournal/command=''__edt_tmp_file' ''__d3result' " 
+$       write outfile "$ edit/edt/nojournal/command=''__edt_tmp_file' ''__d3result' "
 $   endif
 $
-$! read result file
+$! Read result file
 $   __export_results:
 $   write outfile "$ open/read input_file ''__d3result'"
 $   write outfile "$ read input_file header_line"
@@ -162,7 +162,7 @@ $   write outfile "$ read input_file data_line" ! second line
 $   write outfile "$ sh sym data_line"
 $   write outfile "$ close input_file"
 $
-$! add new result to summary result file
+$! Add new result to summary result file
 $   write outfile "$ open/append output_file ''__d3result_all'"
 $   write outfile "$ write/symbol output_file data_line"
 $   write outfile "$ close output_file"
@@ -183,26 +183,26 @@ $
 $
 $ terminate:
 $    @ez:helper GET_RESULTS.com
-$   exit 
+$   exit
 $
-$!    
+$!
 $!===========================
 $ get_list_length: subroutine
-$! usage:
-$! 	call get_list_length list_length_symbol "e1,e2,e3,..."
-$! or
-$! 	call get_list_length list_length_symbol 'list_symbol'
+$! Usage:
+$! 	Call get_list_length list_length_symbol "e1,e2,e3,..."
+$! Or
+$! 	Call get_list_length list_length_symbol 'list_symbol'
 $!
 $ if (p2 .eqs. "")  then len = 0
 $ if (p2 .nes. "")  then len = f$length(p2)
 $ if (p2 .eqs. ",") then len = 0
 $
 $ j = 0
-$ if (len .gt. 0) 
-$   then 
+$ if (len .gt. 0)
+$   then
 $     j_loop_start:
 $       el_j = f$element(j,",","''p2'")
-$       if ("''el_j'" .eqs. ",") then goto j_loop_exit 
+$       if ("''el_j'" .eqs. ",") then goto j_loop_exit
 $       j = j + 1
 $       if (j .le. len) then goto j_loop_start
 $ endif

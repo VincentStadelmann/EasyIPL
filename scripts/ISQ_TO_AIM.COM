@@ -1,4 +1,4 @@
-$!************************* EZ_IPL *****************************************           
+$!************************* EZ_IPL *****************************************
 $!
 $! ISQ_TO_AIM.COM
 $!
@@ -6,10 +6,10 @@ $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2016.06.27
 $!  Copyright (c) 2018 Vincent Stadelmann/EasyIPL
 $!  Do not duplicate or distribute without written permission by author.
-$! 
+$!
 $! DESCRIPTION:
 $!  Cuts out an AIM from an ISQ based on the position of a GOBJ
-$! 
+$!
 $! USAGE:
 $!  @ez:isq_to_aim.com 'in_file' 'out_file' 'position' 'dimensions'
 $!
@@ -18,18 +18,18 @@ $!  P1  : Input ISQ file
 $!  P2* : Output AIM file           (*.AIM)
 $!  P3* : Position of cutting box   (*0,0,0)
 $!  P4* : Dimensions of cutting box (*-1,-1,-1 = full image)
-$! 
+$!
 $! EXAMPLE:
 $!  Cut out image.aim from image.isq from 300 to 400 in all directions
 $!  @ez:isq_to_aim image.isq image.aim 300,300,300 100,100,100
-$! 
+$!
 $! VERSION HISTORY:
 $!  2018.03.05 Vec format
 $!  2018.10.19 EZ Format
 $!  2018.10.22 Reorder p4 and p5
 $!  2021.03.07 Typo in title
 $!
-$!***************************************************************************            
+$!***************************************************************************
 $
 $  say = "write sys$output"
 $  say " "

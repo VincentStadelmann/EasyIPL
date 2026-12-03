@@ -11,7 +11,7 @@ $ say " PACK_PROJECT.COM "
 $
 $   if (p1 .eqs "") then goto terminate
 $
-$ 	say " "
+$   say " "
 $   say "!! Packing files from current directory into a ZIP file..."
 $
 $   project_name 	= p1
@@ -23,29 +23,29 @@ $   doc_file		:= 'eval_name'_documentation.*
 $
 $   sh sym project_name
 $   sh sym *_file
-$   
-$ 	say " "
+$
+$   say " "
 $   say "!! Making SAV file ''sav_file' ..."
 $   backup/log *.*;* 'sav_file'/sav /exclude=(*.SAV,*.ZIP,*.DIR)
 $
-$ 	say " "
+$   say " "
 $   say "!! Making ZIP file ''zip_file' ..."
-$   if (f$search(sav_file) .eqs. "") 
-$		then say "!! Error:  SAV file ''sav_file'  does not exist."
-$    	goto terminate
-$	else
-$   	zip "-V"   'zip_file' 'sav_file'
-$ 	endif
+$   if (f$search(sav_file) .eqs. "")
+$       then say "!! Error:  SAV file ''sav_file'  does not exist."
+$       goto terminate
+$   else
+$       zip "-V"   'zip_file' 'sav_file'
+$   endif
 $
-$   if (f$search(install_file) .nes. "") 	
-$      then 
+$   if (f$search(install_file) .nes. "")
+$      then
 $          zip "-V"   'zip_file' 'install_file'
 $      else
 $          say "!! No install file (looking for ''install_file' )"
 $   endif
 $
-$   if (f$search(doc_file) .nes. "") 		
-$      then 
+$   if (f$search(doc_file) .nes. "")
+$      then
 $          zip "-V"   'zip_file' 'doc_file'
 $      else
 $          say "!! No documentation file (looking for ''doc_file' )"

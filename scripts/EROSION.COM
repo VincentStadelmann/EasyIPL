@@ -1,7 +1,7 @@
-$!************************* EZ_IPL *****************************************           
+$!************************* EZ_IPL *****************************************
 $!
 $! EROSION.COM
-$! 
+$!
 $! COPYRIGHTS:
 $!  Written by: Vincent Stadelmann 2011.08.03
 $!  Copyright (c) 2018 Vincent Stadelmann
@@ -10,7 +10,7 @@ $!
 $! DESCRIPTION:
 $!  Erosion by n pixels,
 $!  Optional: use previous margin if a dilation was used before
-$! 
+$!
 $! USAGE:
 $!   @ue:erosion.com	'input_file' 'out_file' 'erosion_dist' 'use_previous_margin?'
 $!
@@ -19,11 +19,11 @@ $!  P1  : Input binary AIM file
 $!  P2* : Output binary AIM file (*_ER.AIM)
 $!  P3* : Erosion distance       (*0)
 $!  P4* : Use previous margins?  (true/*false)
-$! 
+$!
 $! EXAMPLE:
-$!  Erode seg.aim by 10 voxels  
-$!  @ez:erosion seg.aim seg.aim 10 
-$! 
+$!  Erode seg.aim by 10 voxels
+$!  @ez:erosion seg.aim seg.aim 10
+$!
 $! VERSION HISTORY:
 $!  2012.02.09 Bug fix
 $!  2014.12.12 Add usage
@@ -32,7 +32,7 @@ $!  2018.01.12 Formatting
 $!  2018.09.13 Bug fix
 $!  2018.10.20 EZ Format
 $!
-$!***************************************************************************            
+$!***************************************************************************
 $!
 $ say = "write sys$output"
 $ say "  "
@@ -61,7 +61,7 @@ $ IPL_BATCH
   -output                    out
   -erode_distance            "P3
   -use_previous_margin       "P4
-  -metric                    101  
+  -metric                    101
 
 /offset_add
   -input                     out
@@ -72,7 +72,7 @@ $ IPL_BATCH
   -filename                  "P2
   -compress_type             bin
   -version_020               true
-  
+
 ..
 $!#
 $ say "!! EROSION.COM: Completed "

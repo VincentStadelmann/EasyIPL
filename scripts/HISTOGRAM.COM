@@ -29,7 +29,9 @@ $!       6: 1/1000
 $!       7: mm (thickness maps, note:min & max_val in voxels)
 $!
 $! EXAMPLE:
-$!   
+$!  Compute a histogram of scan.aim inside roi.gobj, excluding zero values
+$!  and using automatic bins with native values
+$!  @ez:histogram scan.aim scan_histogram.txt roi.gobj false -1,-1,-1 5
 $!
 $! VERSION HISTORY:
 $!  2015.04.05 V Stadelmann

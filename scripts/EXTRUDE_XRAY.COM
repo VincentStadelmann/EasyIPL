@@ -20,7 +20,8 @@ $!  P3 : Z Dimensions vector z_pos,z_dim
 $!  P4*: LOG file                        (*eval_logfile2)
 $!
 $! EXAMPLE:
-$!    
+$!  Extend the single-slice xray.aim to 100 slices starting at Z position 0
+$!  @ez:extrude_xray xray.aim xray_volume.aim 0,100
 $!
 $! VERSION HISTORY:
 $!  2018.06.12 VS bug fix

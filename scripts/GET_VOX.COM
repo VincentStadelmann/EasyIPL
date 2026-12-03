@@ -21,7 +21,9 @@ $!  P4* : Variable out         (*aim)
 $!  P5* : Log filename         (*eval_logfile2)
 $!
 $! EXAMPLE:
-$!  
+$!  Compute volume and density results for seg.aim within roi.gobj
+$!  using scan.aim as the grayscale input; store results under prefix scan
+$!  @ez:get_vox scan.aim seg.aim roi.gobj scan
 $!
 $! VERSION HISTORY:
 $!  2017.07.03 Fixed mean2 with seg_gobj_filename mask

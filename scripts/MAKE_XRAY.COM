@@ -21,7 +21,8 @@ $!  P4* : number of slices (*16)
 $!  P5* : fixed norm       (*true/false)                 
 $!
 $! EXAMPLE:
-$!   
+$!  Create an xray projection of scan.aim using slices 0 through 15
+$!  @ez:make_xray scan.aim scan_xray.aim 0 16 true
 $!
 $! VERSION HISTORY:
 $!  2015.07.13

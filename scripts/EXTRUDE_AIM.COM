@@ -21,7 +21,8 @@ $!  P4: Vector position,dimension of extrusion
 $!  P5: LOG file               (*eval_logfile2)
 $!
 $! EXAMPLE:
-$!    
+$!  Extrude seg.aim along Z from slice 20 for 10 slices
+$!  @ez:extrude_aim seg.aim seg_extruded.aim Z 20,10
 $!
 $! VERSION HISTORY:
 $!  2018.10.18 EZ format

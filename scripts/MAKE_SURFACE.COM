@@ -23,7 +23,8 @@ $!      (>0 surface inside object, <0 surface outside)
 $! P5* : logfile                           (*eval_logfile2)
 $!
 $! EXAMPLE:
-$!    
+$!  Create a one-voxel-thick surface on the upper side of seg.aim
+$!  @ez:make_surface seg.aim surface.aim 0,1,0 1
 $!
 $!
 $! VERSION HISTORY:

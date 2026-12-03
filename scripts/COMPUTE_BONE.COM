@@ -19,7 +19,8 @@ $!  P2  : Input seg file
 $!  P3  : ROI GOBJ file
 $!
 $! EXAMPLE:
-$!   
+$!  Compute bone measurements for seg.aim within roi.gobj
+$!  @ez:compute_bone image.aim seg.aim roi.gobj
 $!
 $! VERSION HISTORY:
 $!  2015.04.05 V Stadelmann

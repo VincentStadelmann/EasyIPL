@@ -20,7 +20,9 @@ $!  P2  : Input seg file
 $!  P3  : ROI GOBJ file
 $!
 $! EXAMPLE:
-$!   
+$!  Compute trabecular measurements for seg.aim within roi.gobj
+$!  using image.aim as the grayscale input
+$!  @ez:compute_trab image.aim seg.aim roi.gobj
 $!
 $! VERSION HISTORY:
 $!  2015.04.05 V Stadelmann

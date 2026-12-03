@@ -21,7 +21,8 @@ $!	P4*: Values vector: only1,common,only2 (*110,100,90)
 $! 	P5*: Files vector: only1,common,only2  (*no write)
 $!
 $! EXAMPLE:
-$!   
+$!  Compare two segmentations and write a difference map with default values
+$!  @ez:compute_difference seg_before.aim seg_after.aim difference.aim
 $!
 $! VERSION HISTORY:
 $!  2012.09.20 V. Stadelmann 

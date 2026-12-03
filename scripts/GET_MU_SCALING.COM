@@ -19,7 +19,9 @@ $!  P2  : Variable out
 $!  P3* : Log filename         (*eval_logfile2)         
 $!
 $! EXAMPLE:
-$!  
+$!  Read calibration information from scan.aim into symbols with prefix scan
+$!  @ez:get_mu_scaling scan.aim scan
+$!  The calibration value is available as scan__Mu_Scaling
 $!
 $! 
 $! VERSION HISTORY:

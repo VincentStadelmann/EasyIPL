@@ -21,7 +21,9 @@ $!  P4* : Additional DCL variables to export
 $!  P5* : MeasNo force measno 
 $!
 $! EXAMPLE:
-$!  
+$!  Export database results for scan.aim using the standard results template
+$!  and write them to scan_results.txt
+$!  @ez:get_results scan.aim scan_results.txt
 $!
 $! VERSION HISTORY:
 $!  2012.01.10 Adapted from on HELEN BUIE's extract_result.com (Oct. 2010)

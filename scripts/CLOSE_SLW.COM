@@ -22,7 +22,8 @@ $!  P5* : Minvol,Maxvol                (*0)
 $!  P6* : Value object                 (*127)
 $! 
 $! EXAMPLE:
-$!  ...
+$!  Apply slice-wise closing to seg.aim with a 3-voxel XY border
+$!  @ez:close_slw seg.aim seg_closed.aim 3 true 50,100 127
 $! 
 $! VERSION HISTORY:
 $!  2012.10.26 Created

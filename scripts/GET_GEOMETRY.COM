@@ -27,7 +27,9 @@ $!  P2* : Variable out         (*aim)
 $!  P3* : Log filename         (*eval_logfile2)
 $!
 $! EXAMPLE:
-$!  
+$!  Read geometry from scan.aim into symbols with the prefix scan
+$!  @ez:get_geometry scan.aim scan
+$!  The script creates symbols such as scan__dim, scan__pos and scan__els
 $!
 $! 
 $! VERSION HISTORY:

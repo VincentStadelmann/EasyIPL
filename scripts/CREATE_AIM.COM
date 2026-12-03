@@ -23,7 +23,8 @@ $!   P6*: Type                   (*char)
 $!   P7*: Value                  (*127) 
 $!
 $! EXAMPLE:
-$!   
+$!  Create an empty 100 x 100 x 50 voxel char AIM with 0.082 mm voxels
+$!  @ez:create_aim empty.aim 0,0,0 100,100,50 0,0,0 0.082 char 0
 $!
 $! VERSION HISTORY:
 $!  2018.03.08 Vector format

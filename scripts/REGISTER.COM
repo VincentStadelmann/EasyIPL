@@ -38,7 +38,8 @@ $!        format: tolerance,minimum_correlation,orientation
 $!  P7* : Interpolate ?                      (*true/false)
 $!
 $! EXAMPLE:
-$!   
+$!  Register scan.aim to reference.aim and save both the transform and result
+$!  @ez:register scan.aim reference.aim scan_to_reference.tmat scan_registered.aim
 $!
 $! VERSION HISTORY:
 $!  2012.08.13 V. Stadelmann

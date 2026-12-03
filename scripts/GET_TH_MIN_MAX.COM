@@ -18,7 +18,9 @@ $!  P1  : Input histogram file
 $!  P2* : Variable out         (*aim)
 $!
 $! EXAMPLE:
-$!  
+$!  Read the minimum and maximum thickness from thickness.txt
+$!  @ez:get_th_min_max thickness.txt scan
+$!  The values are available as scan__th_min and scan__th_max
 $!
 $! 
 $! VERSION HISTORY:

@@ -29,7 +29,9 @@ $!   2 = suppress GOBJ boundary only
 $!   3 = suppress AIM and GOBJ boundary
 $!
 $! EXAMPLE:
-$!   
+$!  Compute a distance-transform thickness map inside roi.gobj
+$!  and save its histogram as thickness.txt
+$!  @ez:compute_dt_th seg.aim thickness.aim thickness.txt roi.gobj 3
 $!
 $! VERSION HISTORY:
 $!  2017.10.31 V Stadelmann

@@ -20,7 +20,8 @@ $!  P3* : Multifile? (T*/F)
 $!  P4* : Force convert if files are missing? (T/F*)
 $!
 $! EXAMPLE:
-$!  
+$!  Convert a single DICOM file to ISQ without forcing conversion
+$!  @ez:dcm_to_isq scan.dcm scan.isq false false
 $!
 $! VERSION HISTORY:
 $! 

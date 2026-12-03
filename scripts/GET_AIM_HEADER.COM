@@ -19,7 +19,9 @@ $!  P1  : Input AIM file
 $!  P2* : Variable out         (*aim) 
 $!
 $! EXAMPLE:
-$!
+$!  Read the AIM header into symbols with the prefix scan
+$!  @ez:get_aim_header scan.aim scan
+$!  The script creates symbols such as scan__samp_name and scan__Mu_Scaling
 $!
 $! VERSION HISTORY:
 $!  2016.11.29 VS

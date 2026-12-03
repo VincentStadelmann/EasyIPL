@@ -22,7 +22,8 @@ $!  P4* : Peel distance    (*0)
 $!  P5* : Rotation angle   (*0)
 $!
 $! EXAMPLE:
-$!   
+$!  Write slice-by-slice moments of seg.aim within roi.gobj
+$!  @ez:compute_moment2d seg.aim moment2d.txt roi.gobj
 $!
 $! VERSION HISTORY:
 $!  2015.04.05 V Stadelmann

@@ -18,7 +18,9 @@ $!  P1  : Template name
 $!  P2* : Name of list symbol  (*VAR__LIST)
 $!
 $! EXAMPLE:
-$!  
+$!  List the output parameter tags defined in the standard template
+$!  @ez:list_output_parameters uu:uct_3d_list.txt output_tags
+$!  The tag names are stored in the output_tags symbol
 $!
 $! VERSION HISTORY:
 $!  2018.10.29 EZ format

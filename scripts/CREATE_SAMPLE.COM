@@ -18,7 +18,8 @@ $!  P1  : Sample name
 $!  P2* : Variable name that will contain sampname and sampno (*newsample)
 $!
 $! EXAMPLE:
-$!  
+$!  Create a database sample entry and store its identifiers in sample
+$!  @ez:create_sample "Rat 01" sample
 $!
 $! VERSION HISTORY:
 $! 

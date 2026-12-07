@@ -15,6 +15,7 @@ $ say "
 $ say " PARAMETERS:
 $ say "  ipl_misc1_0 = Rotation axis (X or Y, one or two; comma-separated)
 $ say "  ipl_misc1_1 = Rotation angle(s), one for each axis
+$ say "  ipl_misc1_2 = Cut ISQ ? (T/F)
 $ say "	 eval_fname0 : new first letter of rotated and cropped images ("R")
 $ say "******************************************************************************"            
 $
@@ -22,16 +23,15 @@ $! Parse inputs
 $   filename 	  ==  f$parse(ipl_isq,,,"name")
 $   location      ==  f$parse(ipl_isq,,,"device") + f$parse(ipl_isq,,,"directory")
 $
+$   sh sym IPL_MISC1_*
+$
 $! Filenames
-$   show_filenames :== false   ! == "false"
-$   @ue:ezv6_tka_filenames.com
+$   @ue:ezv6_utka_filenames.com F
 $
-$	frame_gobj 		  :== 'location''filename'_FRAME.gobj
-$	f_aim_filename	  :== 'location''filename'_FRAME.AIM
-$	rot_fname         =   eval_fname0+f$string(f$extract(1,7,filename)) ! replace first letter by "R"
-$
-$	f_rotisq_filename :== 'location''rot_fname'.ISQ
-$	f_rot_filename    :== 'location''rot_fname'.AIM
+$	rot_fname           = eval_fname0+f$string(f$extract(1,7,filename)) ! replace first letter by "R"
+$	rot_aim_filename   :== 'location''rot_fname'.AIM
+$	rot_isq_filename   :== 'location''rot_fname'.ISQ
+$   rot_tmp_filename   :== 'location''rot_fname'_TMP.AIM"
 $
 $	rotation_axis = f$edit(ipl_misc1_0,"trim,upcase")
 $	rotation_angle = f$edit(ipl_misc1_1,"trim")
@@ -60,14 +60,16 @@ $!-------------------------------------------------------------
 $! STEP 1:  Rotate 
 $!-------------------------------------------------------------
 $! Get aim
-$	 @ez:isq_to_aim_gobjfit.com 'ipl_isq' 'frame_gobj' 'f_aim_filename' 0 true
+$   if (ipl_misc1_2 .eqs. "T") 
+$     then 
+$	    @ez:isq_to_aim_gobjfit.com 'ipl_isq' 'ipl_gobj0' 'aim_filename' 0 true
+$   endif
 $
 $! Rotate and Cut out 
 $!  make a rotation matrix, apply it to the AIM, then cut out the image
 $   if (rotation_count .eq. 0) then goto no_rotation
 $
-$   rotate_tmp_filename = location+filename+"_ROT_TMP.AIM"
-$   rotate_input = f_aim_filename
+$   rotate_input = aim_filename
 $   rotation_index = 0
 $
 $   rotate_loop:
@@ -75,16 +77,9 @@ $     rotate_axis = f$element(rotation_index,",",rotation_axis)
 $     rotate_angle = f$element(rotation_index,",",rotation_angle)
 $
 $     rotation_instruction = "ROT_"+rotate_axis+":"+rotate_angle
-$     if (rotation_index .eq. 0)
-$       then
-$         rotate_output = tmp_filename
-$       else
-$         rotate_output = rotate_tmp_filename
-$     endif
 $
 $     @ez:make_tmat.com         'rot_tmat' 'rotation_instruction'
-$     @ez:transform.com         'rotate_input' 'rot_tmat' 'rotate_output'
-$     @ez:boundbox.com          'rotate_output' 'tmp_filename'
+$     @ez:transform.com         'rotate_input' 'rot_tmat' 'tmp_filename'
 $
 $     rotate_input = tmp_filename
 $     rotation_index = rotation_index + 1
@@ -92,13 +87,12 @@ $     if (rotation_index .lt. rotation_count) then goto rotate_loop
 $     goto rotation_done
 $
 $   no_rotation:
-$     @ez:boundbox.com          'f_aim_filename' 'tmp_filename'
+$     copy/log          'aim_filename' 'tmp_filename'
 $
 $   rotation_done:
-$
-$	@ez:set_header.com	       		'tmp_filename' 'f_rot_filename' 'vec_0' 'vec_0'
-$ 	@ez:aim_to_isq.com				'f_rot_filename' 'f_rotisq_filename' true false
-$   if (rotation_count .eq. 2) then delete 'rotate_tmp_filename';*
+$     @ez:boundbox.com          'tmp_filename' 'tmp_filename'
+$	  @ez:set_header.com	    'tmp_filename' 'rot_aim_filename' 'vec_0' 'vec_0'
+$ 	  @ez:aim_to_isq.com	    'rot_aim_filename' 'rot_isq_filename' true false
 $
 $!-------------------------------------------------------------
 $! STEP 7:  Cleanup

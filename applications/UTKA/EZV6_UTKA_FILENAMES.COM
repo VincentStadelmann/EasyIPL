@@ -1,7 +1,7 @@
 $ say == "write sys$output "
 $
 $ say "=========================================================="
-$ say "!! EZV6_UTKA_FILENAMES.COM   "
+$ say "!!  EZV6_UTKA_FILENAMES.COM   "
 $ say "=========================================================="
 $
 $ if ("''location'" .eqs. "") then goto terminate

@@ -33,10 +33,6 @@ $! Directories & filenames
 $   @ue:ezv6_utka_directories.com t 
 $   @ue:ezv6_utka_filenames.com f 
 $
-$! Xray space (2D) filenames:
-$   xray_fname         =   eval_fname0+f$string(f$extract(1,7,filename)) ! replace first letter by "X"
-$   xray_filename     :=  'location''xray_fname'.AIM
-$   xrayisq_filename  :=  'location''xray_fname'.ISQ
 $
 $! Misc. filenames
 $   preset_filename   :=   UU:3D_PRESET_UTKA_INIT.DAT
@@ -55,16 +51,18 @@ $!  make rotation matrix and apply to AIM and GOBJ
 $   @ez:make_tmat.com			    'rot_tmat' ROT_Z:'ipl_misc1_0'            
 $   @ez:transform.com			    'aim_filename'  'rot_tmat' 'tmp_filename'  
 $   @ez:boundbox.com	    		'tmp_filename' 'tmp_filename' 
-$   @ez:set_header.com	       		'tmp_filename' 'rot_filename' 'vec_0' 'vec_0' 
-$   @ez:aim_to_isq.com				'rot_filename' 'rotisq_filename' true false
+$   @ez:set_header.com	       		'tmp_filename' 'aligned_filename' 'vec_0' 'vec_0' 
+$   @ez:aim_to_isq.com				'aligned_filename' 'aligned_isq_filename' true false
 $
 $! Make pseudo-xray over full specimen thickness
-$   @ez:get_geometry.com			'rot_filename' rot   
-$   @ez:make_xray.com				'rot_filename' 'xray_filename' 0 'rot__dim_z'
-$   @ez:aim_to_isq.com				'xray_filename' 'xrayisq_filename' true false
+$   @ez:get_geometry.com			'aligned_filename' aln   
+$   @ez:make_xray.com				'aligned_filename' 'xray_filename' 0 'aln__dim_z'
+$   @ez:aim_to_isq.com				'xray_filename' 'xray_isq_filename' true false
+$
+  WRITE ALIGNED_ISQ_INFO HERE !!!
 $
 $! Segment and keep largest object
-$   @ez:seg_gauss.com	     		'rot_filename' 'tmp_filename' 'ipl_lower0' 'ipl_upper0' 'ipl_sigma0' 'ipl_support0' 127
+$   @ez:seg_gauss.com	     		'aligned_filename' 'tmp_filename' 'ipl_lower0' 'ipl_upper0' 'ipl_sigma0' 'ipl_support0' 127
 $   @ez:complab.com	         		'tmp_filename' 'seg_filename' 1 1 127
 $
 $! 3D rendering and TIF
@@ -75,7 +73,6 @@ $   copy/log 						'tif0_filename' 'tif_dir''scan__samp_no'_'scan__meas_no'_seg0
 $
 $! Finish:
 $   del 'tmp_filename';*
-$   del 'aim_filename';*
 $   purge/log 'location'
 $!
 $ say "  "

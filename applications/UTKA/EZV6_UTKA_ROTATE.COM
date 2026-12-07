@@ -31,7 +31,6 @@ $
 $	rot_fname           = eval_fname0+f$string(f$extract(1,7,filename)) ! replace first letter by "R"
 $	rot_aim_filename   :== 'location''rot_fname'.AIM
 $	rot_isq_filename   :== 'location''rot_fname'.ISQ
-$   rot_tmp_filename   :== 'location''rot_fname'_TMP.AIM"
 $
 $	rotation_axis = f$edit(ipl_misc1_0,"trim,upcase")
 $	rotation_angle = f$edit(ipl_misc1_1,"trim")
@@ -48,7 +47,7 @@ $   if (rotation_count .eq. 0) then goto rotation_inputs_valid
 $
 $   rotation_index = 0
 $   validate_rotation_loop:
-$     rotate_axis = f$element(rotation_index,",",rotation_axis)
+$     rotate_axis = f$edit(f$element(rotation_index,",",rotation_axis),"trim,upcase")
 $     call is_in_list 'rotate_axis' "X,Y" axis_is_valid
 $     if (axis_is_valid .eqs. "FALSE") then goto invalid_rotation
 $     rotation_index = rotation_index + 1
@@ -73,8 +72,8 @@ $   rotate_input = aim_filename
 $   rotation_index = 0
 $
 $   rotate_loop:
-$     rotate_axis = f$element(rotation_index,",",rotation_axis)
-$     rotate_angle = f$element(rotation_index,",",rotation_angle)
+$     rotate_axis = f$edit(f$element(rotation_index,",",rotation_axis),"trim,upcase")
+$     rotate_angle = f$edit(f$element(rotation_index,",",rotation_angle),"trim")
 $
 $     rotation_instruction = "ROT_"+rotate_axis+":"+rotate_angle
 $

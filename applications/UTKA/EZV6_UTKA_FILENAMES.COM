@@ -7,18 +7,34 @@ $
 $ if ("''location'" .eqs. "") then goto terminate
 $ if ("''filename'" .eqs. "") then goto terminate
 $
+$	ROOT_FNAME = $STRING(F$EXTRACT(1,7,FILENAME))
+$
 $!-------------------------------------------------------------
-$! General images and directories
+$! Main images
 $!-------------------------------------------------------------
 $   ISQ_FILENAME      :==  'LOCATION''FILENAME'.ISQ
 $   AIM_FILENAME      :==  'LOCATION''FILENAME'.AIM
 $   SEG_FILENAME      :==  'LOCATION''FILENAME'_SEG.AIM
 $   TMP_FILENAME      :==  'LOCATION''FILENAME'_TMP.AIM
-$   ROT_FILENAME      :==  'LOCATION''FILENAME'_ROT.AIM
+$
+$! Rotated images
+$	ROT_FNAME = "R" + ROOT_FNAME ! REPLACE FIRST LETTER BY "R"
+$	ROT_AIM_FILENAME      :== 'LOCATION''ROT_FNAME'.AIM
+$	ROT_ISQ_FILENAME      :== 'LOCATION''ROT_FNAME'.ISQ
+$
+$! Aligned images
+$   ALIGNED_FILENAME      :==  'LOCATION''FILENAME'_ALIGNED.AIM
+$   ALIGNED_ISQ_FILENAME  :==  'LOCATION''FILENAME'_ALIGNED.ISQ
+$   ALIGNED_ISQ_INFO      :==  'LOCATION''FILENAME'_ALIGNED.TXT
+$
+$! Xray images (2D)
+$   XRAY_FNAME =  "X" + ROOT_FNAME ! REPLACE FIRST LETTER BY "X"
+$   XRAY_FILENAME         :==  'LOCATION''XRAY_FNAME'.AIM
+$   XRAY_ISQ_FILENAME     :==  'LOCATION''XRAY_FNAME'.ISQ
+$
+$! Flipped images
 $   YROI_FILENAME     :==  'LOCATION''FILENAME'_YROI.AIM
 $   BONE_FILENAME     :==  'LOCATION''FILENAME'_BONE.AIM
-$
-$   ROTISQ_FILENAME   :==  'LOCATION''FILENAME'_ROT.ISQ
 $
 $!-------------------------------------------------------------
 $! GOBJs:

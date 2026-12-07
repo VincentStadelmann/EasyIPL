@@ -81,7 +81,7 @@ $     ipl_batch
          -compress_type             bin
          -version_020               true
 
-       ..
+..
 $!
 $ endif
 $!
@@ -98,7 +98,7 @@ $     ipl_batch
          -up_scale                  "__sc_upscale__ipl
          -interpolate               "p5
 
-       ..
+..
 $ endif
 $!
 $ say "!! SCALE.COM: Completed	"

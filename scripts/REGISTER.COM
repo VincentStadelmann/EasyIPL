@@ -164,7 +164,7 @@ $ ipl_batch
 !! Write reg
 "__r_write_reg 
 
- ..
+..
 $
 $
 $ say "!! REGISTER.COM: Completed	"

@@ -73,7 +73,7 @@ $    IPL_BATCH
       -compress_type             bin
       -version_020               true
 
-    ..
+..
 $    p2 = __mff_gobj_converted_mask
 $  show symbol p2
 $ endif

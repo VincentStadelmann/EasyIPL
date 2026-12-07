@@ -135,7 +135,7 @@ COMPUTE_BONE		Compute BV, BV/TV, Density & write into UCT_LIST DB
 COMPUTE_DIFFERENCE	Computes the differences between two binary AIMs
 COMPUTE_DT_TH		Compute thickness map & write into UCT_LIST DB
 COMPUTE_TRI		Compute triangulated surface, volume and plate thickness
-COMPUTE_MOMENT_2D		Compute thickness map & write into UCT_LIST DB
+COMPUTE_MOMENT_2D	Compute thickness map & write into UCT_LIST DB
 CONCAT_AIMS		Concat/overlay two up to seven AIMs into one
 CONTOUR			Contour Nth or Nth to Mth largest object(s) within image
 CONVERT			Converts image to char or short type
@@ -251,7 +251,7 @@ $ type sys$input
 $ if (p1_is_one_letter .eqs. "TRUE") then goto terminate
 $ V:
 $ type sys$input
-VECTOR__ADD			Computes sum of two vectors
+VECTOR__ADD		Computes sum of two vectors
 VECTOR__ANGLES		Get the angles of a vector against X Y Z axes
 VECTOR__CROSS_PRODUCT	Computes the cross product  u X v
 VECTOR__DIVIDE		Division of vector by a vector or a factor

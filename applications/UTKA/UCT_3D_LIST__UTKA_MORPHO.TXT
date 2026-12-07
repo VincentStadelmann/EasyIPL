@@ -1,0 +1,4 @@
+SampName	SampNo	MeasNo	ROI	ControlfileNo	Sigma	Support	Threshold	Surface	Th_min	Th_max	VOX-TV	VOX-BV	VOX-BV/TV	Conn-Dens.	TRI-SMI	DT-Tb.Th	DT-Tb.Sp	DT-Tb.N	Mean1	Mean2	Mean-Units	TRI-BS/BV	TRI-Tb.N	TRI-Tb.Th	TRI-Tb.Sp	TRI-DA	El-Size
+\\STARTLIST//
+\\SAMPLENAME//	\\SAMPLENUMBER//	\\UCTMEASNR//	||ROI||	\\UCTMEASCTRL//	\\SEG_SIGMA//	\\SEG_SUPPORT//	\\SEG_THRESHOLD//	||SURFACE||	||SPMN__TH_MIN||	||SPMN__TH_MAX||	\\VOX_TV//	\\VOX_BV//	\\VOX_BV_TV//	\\UCT_CONN//	\\MC_SMI//	\\DT_TH//	\\DT_SP//	\\DT_N//	\\UCT_MU//	\\UCT_MU1//	[\\UCTUNITS//]	\\MC_BS_BV//	\\MC_N//	\\MC_TH//	\\MC_SP//	\\MC_DA//	\\VOX_ELSX//
+\\ENDLIST//

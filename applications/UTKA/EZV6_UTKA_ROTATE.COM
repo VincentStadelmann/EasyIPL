@@ -10,11 +10,11 @@ $ say "!!   2022.09.02
 $ say "!!   2026.12.07 
 $ say " 
 $ say " DESCRIPTION:
-$ say "  Cut and Rotate images around X or Y axis
+$ say "  Cut and rotate images around one or two X or Y axes
 $ say "
 $ say " PARAMETERS:
-$ say "  ipl_misc1_0 = Rotation axis (X, Y, or pair) (empty = no rotation)
-$ say "  ipl_misc1_1 = Rotation angles(s)
+$ say "  ipl_misc1_0 = Rotation axis (X or Y, one or two; comma-separated)
+$ say "  ipl_misc1_1 = Rotation angle(s), one for each axis
 $ say "	 eval_fname0 : new first letter of rotated and cropped images ("R")
 $ say "******************************************************************************"            
 $
@@ -33,57 +33,89 @@ $
 $	f_rotisq_filename :== 'location''rot_fname'.ISQ
 $	f_rot_filename    :== 'location''rot_fname'.AIM
 $
-$	rotation = ipl_misc1_0
-$	rotation_angle = ipl_misc1_1
+$	rotation_axis = f$edit(ipl_misc1_0,"trim,upcase")
+$	rotation_angle = f$edit(ipl_misc1_1,"trim")
 $	
+$   call get_list_length rotation_count 'rotation_axis'
+$   call get_list_length angle_count 'rotation_angle'
+$   sh sym rotation_axis
 $   sh sym rotation_angle
-$	sh sym rotation_axis
+$
+$   if (rotation_count .gt. 2) then goto invalid_rotation
+$   if (angle_count .gt. 2) then goto invalid_rotation
+$   if (rotation_count .ne. angle_count) then goto invalid_rotation
+$   if (rotation_count .eq. 0) then goto rotation_inputs_valid
+$
+$   rotation_index = 0
+$   validate_rotation_loop:
+$     rotate_axis = f$element(rotation_index,",",rotation_axis)
+$     call is_in_list 'rotate_axis' "X,Y" axis_is_valid
+$     if (axis_is_valid .eqs. "FALSE") then goto invalid_rotation
+$     rotation_index = rotation_index + 1
+$     if (rotation_index .lt. rotation_count) then goto validate_rotation_loop
+$
+$   rotation_inputs_valid:
 $
 $!-------------------------------------------------------------
 $! STEP 1:  Rotate 
 $!-------------------------------------------------------------
-$!Get aim
+$! Get aim
 $	 @ez:isq_to_aim_gobjfit.com 'ipl_isq' 'frame_gobj' 'f_aim_filename' 0 true
 $
 $! Rotate and Cut out 
-$!  make rotation matrix and apply to AIM and GOBJ
-$	if (rotation .eqs. "X")	!rotation around X axis
-$	 then
-$	  @ez:make_tmat.com			    'rot_tmat' ROT_X:'rotation_angle' 
-$	  @ez:transform.com			    'f_aim_filename'  'rot_tmat' 'tmp_filename'  
-$     @ez:boundbox.com	    		'tmp_filename' 'tmp_filename'           
-$   endif
+$!  make a rotation matrix, apply it to the AIM, then cut out the image
+$   if (rotation_count .eq. 0) then goto no_rotation
 $
-$	if (rotation .eqs. "Y")	!rotation around Y axis
-$	 then
-$	  @ez:make_tmat.com			    'rot_tmat' ROT_Y:'rotation_angle'
-$	  @ez:transform.com			    'f_aim_filename'  'rot_tmat' 'tmp_filename'  
-$     @ez:boundbox.com	    		'tmp_filename' 'tmp_filename'
-$	endif
+$   rotate_tmp_filename = location+filename+"_ROT_TMP.AIM"
+$   rotate_input = f_aim_filename
+$   rotation_index = 0
 $
-$	if (rotation .eqs. "0")	!no rotation
-$	 then
-$	  @ez:boundbox.com	    		'f_aim_filename' 'tmp_filename' 
-$	endif
+$   rotate_loop:
+$     rotate_axis = f$element(rotation_index,",",rotation_axis)
+$     rotate_angle = f$element(rotation_index,",",rotation_angle)
+$
+$     rotation_instruction = "ROT_"+rotate_axis+":"+rotate_angle
+$     if (rotation_index .eq. 0)
+$       then
+$         rotate_output = tmp_filename
+$       else
+$         rotate_output = rotate_tmp_filename
+$     endif
+$
+$     @ez:make_tmat.com         'rot_tmat' 'rotation_instruction'
+$     @ez:transform.com         'rotate_input' 'rot_tmat' 'rotate_output'
+$     @ez:boundbox.com          'rotate_output' 'tmp_filename'
+$
+$     rotate_input = tmp_filename
+$     rotation_index = rotation_index + 1
+$     if (rotation_index .lt. rotation_count) then goto rotate_loop
+$     goto rotation_done
+$
+$   no_rotation:
+$     @ez:boundbox.com          'f_aim_filename' 'tmp_filename'
+$
+$   rotation_done:
 $
 $	@ez:set_header.com	       		'tmp_filename' 'f_rot_filename' 'vec_0' 'vec_0'
 $ 	@ez:aim_to_isq.com				'f_rot_filename' 'f_rotisq_filename' true false
-$
-$
-$
+$   if (rotation_count .eq. 2) then delete 'rotate_tmp_filename';*
 $
 $!-------------------------------------------------------------
 $! STEP 7:  Cleanup
 $!-------------------------------------------------------------
 $ 
-$!   completed:
-$!   purge 'location' ! /log
+$   completed:
+$   purge 'location' ! /log
 $
 $!
 $ say "  "
-$ say "!! EZV6_TKA_ROTATE: completed"
+$ say "!! EZV6_UTKA_ROTATE: completed"
 $ say "=========================================================="
 $ exit
+$
+$ invalid_rotation:
+$   say "!! Invalid rotation input. Use one or two X/Y axes and one matching angle per axis."
+$   exit
 $
 $!-------------------------------------------------------------
 $! SUBROUTINES

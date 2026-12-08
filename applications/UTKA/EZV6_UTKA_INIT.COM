@@ -27,25 +27,11 @@ $
 $! Parse inputs
 $   filename 		   ==  f$parse(ipl_isq,,,"name")
 $   location 		   ==  f$parse(ipl_isq,,,"device") + f$parse(ipl_isq,,,"directory")
-$   num_fname          ==  f$string(f$extract(1,7,filename))
+$ !  num_fname          ==  f$string(f$extract(1,7,filename))
 $
 $! Directories
-$   @UE:EZV6_UTKA_DIRECTORIES.COM
-$
-$! Filenames
-$   aim_filename      :=  'location''filename'.AIM
-$   tmp_filename      :=  'location''filename'_TMP.AIM
-$   seg_filename      :=  'location''filename'_SEG.AIM
-$   tif_filename      :=  'location''filename'_3D.TIF
-$   cyl_gobj          :=  'location''filename'_CYL.GOBJ
-$   specimen_gobj     :=  'location''filename'.GOBJ
-$   specimen_mask     :=  'location''filename'_MASK.AIM
-$
-$! Presets
-$   d3_preset_filename:=   UU:3D_PRESET_UTKA_INIT.DAT
-$
-$   sh sym *_filename
-$   sh sym *_gobj
+$   @UE:EZV6_UTKA_DIRECTORIES T
+$   @UE:EZV6_UTKA_FILENAMES T
 $
 $! Compute numerical parameters for open/close operations
 $   open_dist   = f$element(0,",",ipl_misc1_0) ! open distance
@@ -100,8 +86,8 @@ $   @ez:complab.com	         		'tmp_filename' 'seg_filename' 1 1 127
 $
 $! Print 3D to TIF
 $   print3d:
-$   say "uct_3d_batch ''d3_preset_filename' ''seg_filename' ''tif_filename'"
-$   uct_3d_batch 'd3_preset_filename' 'seg_filename' 'tif_filename'
+$   say "uct_3d_batch ''preset_filename' ''seg_filename' ''tif_filename'"
+$   uct_3d_batch 'preset_filename' 'seg_filename' 'tif_filename'
 $   copy 'tif_filename' 'tif_dir'
 $
 $! Finish:

@@ -17,93 +17,100 @@ $ say "   2018.06.07 option to only run proj roi"
 $ say "   2021.03.07 EZ version      "
 $ say "   2021.07.05 Suffix GOBJs names for LAT/MED      "
 $ say "   2021.07.05 Adjusted yroi filenames      "
+$ say "   2026.12.08 Files defined externally, Aligned ISQ defined in ALIGNED_ISQ_INFO "
 $ say " 
 $ say " DESCRIPTION:"
-$ say "   Project the ROI drawn on the x-ray ISQ into the 3D image. "
+$ say "   Project the ROI drawn on the x-ray ISQ into the aligned 3D image. "
 $ say "   Then flip image and ROIs in Y for side view. "
 $ say "   Then rename Y gobjs with suffix. "
 $ say ""
 $ say " PARAMETERS: "
 $ say "  ipl_misc1_0 : if true, ROI only "
 $ say "  ipl_misc1_1 : M/L suffix "
-$ say "  eval_fname0 : new first letter for files in Y space (normally "Y") "
+$ say "  ipl_misc1_2 : Use ROT file ?  "
 $ say ""
 $ say "******************************************************************************"            
 $
 $! Parse inputs 
-$! (x-ray space)
 $   filename 		   ==  f$parse(ipl_isq,,,"name")
 $   location 		   ==  f$parse(ipl_isq,,,"device") + f$parse(ipl_isq,,,"directory")
 $
-$! Define filename in YZ space:
-$   filename           ==   eval_fname0+f$string(f$extract(1,7,filename))
+$! Already switch to the Y namespace
+$   filename           ==  "Y"+f$string(f$extract(1,7,filename))
 $
 $! Directories & filenames
 $   @ue:ezv6_utka_directories.com T
-$   @ue:ezv6_utka_filenames.com F 
+$   @ue:ezv6_utka_filenames.com T
 $
-$! Get original filename
-$! (get file info from MeasNo)
-$   @ue:evalv6_start_get_file_sample_name.com 'ipl_measno'
-$   if file .eqs. "" then goto file_not_found
+$! Read aligned image filename from file
+$!    @'location'aligned_file_info.txt 
+$!    sh sym aligned_isq_filename
+$!    if (aligned_isq_filename .eqs. "") then goto missing_aligned_filename
 $
-$   filename 		   ==  f$parse(file,,,"name")
-$   location 		   ==  f$parse(file,,,"device") + f$parse(file,,,"directory")
-$
-$! Fix name back to G*** In case G**.ISQ has been deleted to save space. 
-$!   filename           ==   "G"+f$string(f$extract(1,7,filename))
-$
-$   rot_filename      :=  'location''filename'_rot.aim
-$   xroi_filename     :=  'location''filename'_xroi.aim
-$   xroi_gobj         :=  'location''filename'_xroi.gobj
-$   flip_xy_tmat      :=  'location''filename'_flipxy.tmat
-$
+$! If no file or no value -> get file info from MeasNo)
+$!   @ue:evalv6_start_get_file_sample_name.com 'ipl_measno'
+$!   if file .eqs. "" then goto file_not_found
+$ 
 $!-------------------------------------------------------------
-$! STEP 0:  Adjust names based on M/L sides
-$!          Get AIM Geometry
-$!          (DO NOT SKIP)
+$! Adjust names based on M/L sides
 $!-------------------------------------------------------------
 $
 $! Check that suffix is either M or L 
 $  	call is_in_list 'ipl_misc1_1' "M","L" suffix_check 
-$   if (suffix_check .eqs "FALSE") 
+$   if (suffix_check .eqs. "FALSE") 
 $     then 
 $       say "Suffix ''ipl_misc1_1' is not M or L"
-$       goto finish
+$       goto suffix_invalid
+$     else
+$       side = ipl_misc1_1
 $   endif 
 $
 $!  Make a copy of ipl_gobj0 with side as suffix
-$   ipl_gobj0_new  = ipl_gobj0 - ".GOBJ" + "_''ipl_misc1_1'.GOBJ"
-$   copy/log 'ipl_gobj0' 'ipl_gobj0_new'
+$   ipl_gobj0_side  = ipl_gobj0 - ".GOBJ" + "_''side'.GOBJ"
+$   copy/log 'ipl_gobj0' 'ipl_gobj0_side'
 $
 $! Adjust output names:
-$   yroi_filename  == yroi_filename - "_YROI.AIM"  + "_''ipl_misc1_1'.AIM"
-$   yroi_gobj      == yroi_gobj - "_YROI.GOBJ" + "_''ipl_misc1_1'.GOBJ"
+$   yroi_filename  == yroi_filename - "_YROI.AIM"  + "_''side'.AIM"
+$   yroi_gobj      == yroi_gobj - "_YROI.GOBJ" + "_''side'.GOBJ"
 $   sh sym yroi*
-$
-$! Get AIM geometry
-$   @ez:get_geometry.com		'rot_filename' rot 
-$
-$! Check if ROI only
-$   if (ipl_misc1_0 .eqs "T") then goto roi_only
 $
 $ goto next
 $ next:
 $
 $!-------------------------------------------------------------
-$! STEP 1:  Flip rot AIM and create Y ISQ and segment
+$! STEP 1:  Project X-ray ROI into Z to create VOI 
+$!-------------------------------------------------------------
+$
+$! Get AIM geometry
+$   @ez:get_geometry.com		'aligned_filename' aln 
+$
+$! Calc max height = posz + dimz for projection of x_gobj
+$   icalc 'aln__dim_z'+'aln__pos_z'
+$   max_height = icalc_out
+$
+$! Scale xray gobj in Z -> column that contains repeat ROI until max height
+$   @ez:create_aim.com			'tmp_filename' 'rot__pos' 'rot__dim' 'rot__off' 'rot__els' char 127
+$   @ez:scale.com	        	'ipl_gobj0_side' 'xroi_gobj' 1 1,1,'max_height' true
+$   @ez:apply_gobj.com	    	'tmp_filename' 'xroi_gobj' 'xroi_filename' 0 0
+$   @ez:aim_to_gobj.com        	'xroi_filename' 'xroi_gobj'
+$
+$! Check if ROI only
+$   if (ipl_misc1_0 .eqs "T") then goto roi_only
+$
+$!-------------------------------------------------------------
+$! STEP 1:  Flip aligned AIM and create Y ISQ
 $!-------------------------------------------------------------
 $   @ez:make_tmat.com			'flip_xy_tmat' ROT_X:-90
-$   @ez:transform.com			'rot_filename'  'flip_xy_tmat' 'tmp_filename' 
+$   @ez:transform.com			'aligned_filename'  'flip_xy_tmat' 'tmp_filename' 
 $   @ez:set_header.com	       	'tmp_filename' 'aim_filename' 
 $   @ez:aim_to_isq.com			'aim_filename' 'isq_filename' true false
 $
 $!-------------------------------------------------------------
 $! STEP 2:  Make overall GOBJ  "Yxxxx.GOBJ" 
 $!-------------------------------------------------------------
-$    @ez:get_geometry.com     'aim_filename' aim 
-$    @ez:create_aim           'tmp_filename' 'aim__pos' 'aim__dim' 'aim__offset' 'aim__elsize'
-$    @ez:aim_to_gobj.com      'tmp_filename' 'org_gobj'
+$   @ez:get_geometry.com     'aim_filename' aim 
+$   @ez:create_aim           'tmp_filename' 'aim__pos' 'aim__dim' 'aim__offset' 'aim__elsize'
+$   @ez:aim_to_gobj.com      'tmp_filename' 'org_gobj'
 $
 $!-------------------------------------------------------------
 $! STEP 3:  Segment bone for visualizations
@@ -112,29 +119,17 @@ $   @ez:seg_gauss.com	     	'aim_filename' 'seg_filename' 'ipl_lower0' 'ipl_uppe
 $   @ez:complab_vol.com			'seg_filename' 'tmp_filename' 2% 100%
 $   @ez:boundbox.com	  		'tmp_filename' 'bone_filename' 0
 $
-$!-------------------------------------------------------------
-$! STEP 4:  Project X-ray ROI into Z to create VOI 
-$!          and flip VOI in YZ space 
-$!-------------------------------------------------------------
 $
 $! Jump here if rotated image already made
 $  roi_only:
-$
-$! Calc max height = posz + dimz for projection of x_gobj
-$!!!! IF G***_ROT.AIM HAS BEEN DELETED USE y**.AIM dimensions and switch y <-> z dims  
-$   icalc 'rot__dim_z'+'rot__pos_z'
-$   max_height = icalc_out
-$
-$! Scale xray gobj in Z -> column that contains repeat ROI until max height
-$   @ez:create_aim.com			'tmp_filename' 'rot__pos' 'rot__dim' 'rot__off' 'rot__els' char 127
-$   @ez:scale.com	        	'ipl_gobj0_new' 'xroi_gobj' 1 1,1,'max_height' true
-$   @ez:apply_gobj.com	    	'tmp_filename' 'xroi_gobj' 'xroi_filename' 0 0
-$   @ez:aim_to_gobj.com        	'xroi_filename' 'xroi_gobj'
 $
 $! Flip in Y :
 $   @ez:transform.com			'xroi_filename'  'flip_xy_tmat' 'tmp_filename' 1 0
 $   @ez:set_header.com	       	'tmp_filename' 'yroi_filename' 'vec_0' 'vec_0'
 $   @ez:aim_to_gobj.com        	'yroi_filename' 'yroi_gobj'
+
+
+$
 $
 $!-------------------------------------------------------------
 $! STEP 5:  Visualisation in 3D
@@ -152,8 +147,8 @@ $    @ez:get_aim_header.com		'aim_filename' scan
 $    uct_3d_batch 'preset1_filename' 'vis_filename' 'tif_filename'
 $    copy/log 'tif_filename' 'tif_dir''scan__samp_namet'_vis1_'ipl_misc1_1'.TIF
 $
-$  goto finish
-$  finish:
+$  goto suffix_invalid
+$  suffix_invalid:
 $   del 'tmp_filename';*
 $   purge 'location'
 $!
@@ -162,8 +157,13 @@ $ say "!! EZV6_UTKA_PROJ_ROI_FLIP.COM: completed"
 $ say "=========================================================="
 $ exit
 $
+$! Errors handling
 $ file_not_found:
 $   say "!! ERROR: file not found..."
+$   exit
+$
+$ missing_aligned_filename:
+$   say "!! ERROR: aligned_filename empty"
 $   exit
 $
 $!-------------------------------------------------------------

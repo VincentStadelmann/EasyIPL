@@ -7,34 +7,60 @@ $
 $ if ("''location'" .eqs. "") then goto terminate
 $ if ("''filename'" .eqs. "") then goto terminate
 $
-$	ROOT_FNAME = $STRING(F$EXTRACT(1,7,FILENAME))
+$	ROOT_FNAME = F$STRING(F$EXTRACT(1,7,FILENAME))
+$   SH SYM ROOT_FNAME
 $
 $!-------------------------------------------------------------
 $! Main images
 $!-------------------------------------------------------------
+$! Original images
 $   ISQ_FILENAME      :==  'LOCATION''FILENAME'.ISQ
 $   AIM_FILENAME      :==  'LOCATION''FILENAME'.AIM
 $   SEG_FILENAME      :==  'LOCATION''FILENAME'_SEG.AIM
 $   TMP_FILENAME      :==  'LOCATION''FILENAME'_TMP.AIM
 $
-$! Rotated images
+$   CYL_GOBJ          :==  'LOCATION''FILENAME'_CYL.GOBJ
+$   SPECIMEN_GOBJ     :==  'LOCATION''FILENAME'.GOBJ
+$   SPECIMEN_MASK     :==  'LOCATION''FILENAME'_MASK.AIM
+$
+$! Rotated images (if original was not flat in holder)
 $	ROT_FNAME = "R" + ROOT_FNAME ! REPLACE FIRST LETTER BY "R"
 $	ROT_AIM_FILENAME      :== 'LOCATION''ROT_FNAME'.AIM
 $	ROT_ISQ_FILENAME      :== 'LOCATION''ROT_FNAME'.ISQ
 $
 $! Aligned images
-$   ALIGNED_FILENAME      :==  'LOCATION''FILENAME'_ALIGNED.AIM
-$   ALIGNED_ISQ_FILENAME  :==  'LOCATION''FILENAME'_ALIGNED.ISQ
-$   ALIGNED_ISQ_INFO      :==  'LOCATION''FILENAME'_ALIGNED.TXT
+$   ALIGNED_FNAME =  "A" + ROOT_FNAME ! REPLACE FIRST LETTER BY "A"
+$   ALIGNED_AIM_FILENAME  :==  'LOCATION''ALIGNED_FNAME'.AIM
+$   ALIGNED_ISQ_FILENAME  :==  'LOCATION''ALIGNED_FNAME'.ISQ
 $
 $! Xray images (2D)
 $   XRAY_FNAME =  "X" + ROOT_FNAME ! REPLACE FIRST LETTER BY "X"
-$   XRAY_FILENAME         :==  'LOCATION''XRAY_FNAME'.AIM
+$   XRAY_AIM_FILENAME     :==  'LOCATION''XRAY_FNAME'.AIM
 $   XRAY_ISQ_FILENAME     :==  'LOCATION''XRAY_FNAME'.ISQ
+$   XRAY_ROI_FILENAME     :==  'LOCATION''XRAY_FNAME'_ROI.AIM
+$   XRAY_ROI_GOBJ         :==  'LOCATION''XRAY_FNAME'_ROI.GOBJ
+$
+$! Projection
+$   YPROJ_ROI_FILENAME    :==  'LOCATION''ALIGNED_FNAME'_YROI.AIM
 $
 $! Flipped images
-$   YROI_FILENAME     :==  'LOCATION''FILENAME'_YROI.AIM
-$   BONE_FILENAME     :==  'LOCATION''FILENAME'_BONE.AIM
+$	Y_FNAME = "Y" + ROOT_FNAME ! REPLACE FIRST LETTER BY "R"
+$   Y_AIM_FILENAME        :==  'LOCATION''XRAY_FNAME'.AIM
+$   Y_ISQ_FILENAME        :==  'LOCATION''XRAY_FNAME'.ISQ
+$   Y_ROI_FILENAME        :==  'LOCATION''XRAY_FNAME'_ROI.AIM
+$
+$
+$
+$   BONE_FILENAME         :==  'LOCATION''Y_FNAME'_BONE.AIM
+$
+$!-------------------------------------------------------------
+$! Transformation matrices
+$!-------------------------------------------------------------
+$   ROTATION_TMAT      :==  'LOCATION''FILENAME'_ROT.TMAT ! ROTATE
+$   ALIGN_TMAT         :==  'LOCATION''FILENAME'_ALN.TMAT ! ALIGN
+$   FLIP_XY_TMAT       :==  'LOCATION''FILENAME'_FLIPXY.TMAT
+$   REG_TMAT           :==  'LOCATION''FILENAME'_REG.TMAT
+$   REGVERIF_FILENAME  :==  'LOCATION''FILENAME'_RV.AIM
 $
 $!-------------------------------------------------------------
 $! GOBJs:
@@ -142,13 +168,7 @@ $   CART_HISTO         :==  'LOCATION''FILENAME'_HISTO_CART.TXT
 $   CART_DT_HISTO      :==  'LOCATION''FILENAME'_HISTO_CART_DT.TXT
 $   ROI_HISTO          :==  'LOCATION''FILENAME'_HISTO_ROI.TXT
 $   DEF_HISTO          :==  'LOCATION''FILENAME'_HISTO_DEF.TXT
-$
-$!-------------------------------------------------------------
-$! Transformation matrices
-$!-------------------------------------------------------------
-$   ROT_TMAT           :==  'LOCATION''FILENAME'_ROT.TMAT
-$   REG_TMAT           :==  'LOCATION''FILENAME'_REG.TMAT
-$   REGVERIF_FILENAME  :==  'LOCATION''FILENAME'_RV.AIM
+
 $
 $!-------------------------------------------------------------
 $! Results and templates
@@ -172,6 +192,7 @@ $   VIS5_FILENAME     :==  'LOCATION''FILENAME'_V5_CART_DT.AIM
 $   VIS6_FILENAME     :==  'LOCATION''FILENAME'_V6_EPICDT.AIM
 $   VIS7_FILENAME     :==  'LOCATION''FILENAME'_V7_EPICX.AIM
 $
+$   PRESET_FILENAME   :==  UU:3D_PRESET_UTKA_INIT.DAT
 $   PRESET0_FILENAME  :==  UU:3D_PRESETS_TKA_SEG.DAT
 $   PRESET1_FILENAME  :==  UU:3D_PRESETS_TKA_VIS1.DAT
 $   PRESET2_FILENAME  :==  UU:3D_PRESETS_TKA_VIS2.DAT
@@ -181,6 +202,7 @@ $   PRESET5_FILENAME  :==  UU:3D_PRESETS_TKA_VIS5.DAT
 $   PRESET6_FILENAME  :==  UU:3D_PRESETS_TKA_VIS6.DAT
 $   PRESET7_FILENAME  :==  UU:3D_PRESETS_TKA_VIS6.DAT
 $
+$   TIF_FILENAME      :==  'LOCATION''FILENAME'.TIF
 $   TIF0_FILENAME     :==  'LOCATION''FILENAME'_SEG.TIF
 $   TIF1_FILENAME     :==  'LOCATION''FILENAME'_V1_ROI.TIF
 $   TIF2_FILENAME     :==  'LOCATION''FILENAME'_V2_ROIS.TIF

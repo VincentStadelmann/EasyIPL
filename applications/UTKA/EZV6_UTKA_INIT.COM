@@ -25,9 +25,9 @@ $ say ""
 $ say "******************************************************************************"            
 $
 $! Parse inputs
-$   filename 		   =  f$parse(ipl_isq,,,"name")
-$   location 		   =  f$parse(ipl_isq,,,"device") + f$parse(ipl_isq,,,"directory")
-$   num_fname         =   f$string(f$extract(1,7,filename))
+$   filename 		   ==  f$parse(ipl_isq,,,"name")
+$   location 		   ==  f$parse(ipl_isq,,,"device") + f$parse(ipl_isq,,,"directory")
+$   num_fname          ==  f$string(f$extract(1,7,filename))
 $
 $! Directories
 $   @UE:EZV6_UTKA_DIRECTORIES.COM

@@ -26,11 +26,8 @@ $
 $   sh sym IPL_MISC1_*
 $
 $! Filenames
-$   @ue:ezv6_utka_filenames.com F
-$
-$	rot_fname           = eval_fname0+f$string(f$extract(1,7,filename)) ! replace first letter by "R"
-$	rot_aim_filename   :== 'location''rot_fname'.AIM
-$	rot_isq_filename   :== 'location''rot_fname'.ISQ
+$   @ue:ezv6_utka_directories F
+$   @ue:ezv6_utka_filenames F
 $
 $	rotation_axis = f$edit(ipl_misc1_0,"trim,upcase")
 $	rotation_angle = f$edit(ipl_misc1_1,"trim")
@@ -77,8 +74,8 @@ $     rotate_angle = f$edit(f$element(rotation_index,",",rotation_angle),"trim")
 $
 $     rotation_instruction = "ROT_"+rotate_axis+":"+rotate_angle
 $
-$     @ez:make_tmat.com         'rot_tmat' 'rotation_instruction'
-$     @ez:transform.com         'rotate_input' 'rot_tmat' 'tmp_filename'
+$     @ez:make_tmat.com         'rotation_tmat' 'rotation_instruction'
+$     @ez:transform.com         'rotate_input' 'rotation_tmat' 'tmp_filename'
 $
 $     rotate_input = tmp_filename
 $     rotation_index = rotation_index + 1

@@ -11,6 +11,12 @@ $	ROOT_FNAME = F$STRING(F$EXTRACT(1,7,FILENAME))
 $   SH SYM ROOT_FNAME
 $
 $!-------------------------------------------------------------
+$! Helpers
+$!-------------------------------------------------------------
+$! Data logger 
+$   PROCESSING_LOG    :=='LOCATION'PROCESSING_LOG.TXT
+$
+$!-------------------------------------------------------------
 $! Main images
 $!-------------------------------------------------------------
 $! Original images
@@ -45,7 +51,7 @@ $! Projection
 $   YPROJ_ROI_FILENAME    :==  'LOCATION''ALIGNED_FNAME'_YROI.AIM
 $
 $! Flipped images
-$	Y_FNAME = "Y" + ROOT_FNAME ! REPLACE FIRST LETTER BY "R"
+$	Y_FNAME = "Y" + ROOT_FNAME ! REPLACE FIRST LETTER BY "Y"
 $   Y_AIM_FILENAME        :==  'LOCATION''XRAY_FNAME'.AIM
 $   Y_ISQ_FILENAME        :==  'LOCATION''XRAY_FNAME'.ISQ
 $   Y_ROI_FILENAME        :==  'LOCATION''XRAY_FNAME'_ROI.AIM
@@ -223,7 +229,7 @@ $     sh sym *_histo
 $     sh sym *_dt
 $ endif
 $
-$ say "!! EZV6_TKA_FILENAMES.COM: completed"
+$ say "!! EZV6_UTKA_FILENAMES.COM: completed"
 $ say "=========================================================="
 $ exit
 $

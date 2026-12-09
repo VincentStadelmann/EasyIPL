@@ -31,7 +31,7 @@ $ !  num_fname          ==  f$string(f$extract(1,7,filename))
 $
 $! Directories
 $   @UE:EZV6_UTKA_DIRECTORIES T
-$   @UE:EZV6_UTKA_FILENAMES T
+$   @UE:EZV6_UTKA_FILENAMES F
 $
 $! Compute numerical parameters for open/close operations
 $   open_dist   = f$element(0,",",ipl_misc1_0) ! open distance
@@ -53,36 +53,48 @@ $   sh sym peel_dist
 $   sh sym open_dist
 $   sh sym fill_offset
 $   sh sym apply_gobj_tf
+$   sh sym ipl_misc*
 $
+$! Log process
+$   @ez:data_logger 'PROCESSING_LOG' "EZV6_UTKA_INIT" 'ipl_isq' "ipl_misc1_0,ipl_misc1_1,ipl_misc1_2"
+$
+$ exit
 $ goto next
 $ next:
 $
-$! ISQ to AIM, mask and crop
+$!-------------------------------------------------------------
+$! STEP 1:  Cut AIM
+$!-------------------------------------------------------------
 $  if (apply_gobj_tf .eqs. "T")
 $   then
 $    copy/log 'ipl_gobj0' 'cyl_gobj'
-$    @ez:isq_to_aim_gobjfit.com		'ipl_isq' 'cyl_gobj' 'tmp_filename'
-$    @ez:apply_gobj.com				'tmp_filename' 'cyl_gobj' 'aim_filename'  'peel_dist'
+$    @ez:isq_to_aim_gobjfit		'ipl_isq' 'cyl_gobj' 'tmp_filename'
+$    @ez:apply_gobj				'tmp_filename' 'cyl_gobj' 'aim_filename'  'peel_dist'
 $  else
-$    @ez:isq_to_aim.com		        'ipl_isq' 'aim_filename'
+$    @ez:isq_to_aim		        'ipl_isq' 'aim_filename'
 $  endif
 $
-$! Create a mask than contains the largest object (incl. soft tissues)
+$!-------------------------------------------------------------
+$! STEP 2:  Segment the largest object
+$!-------------------------------------------------------------
 $! Seg bone and soft tissues, create largest object GOBJ
-$   @ez:seg_gauss.com	     		'aim_filename' 'tmp_filename' 'ipl_lower1' 'ipl_upper1' 'ipl_sigma1' 'ipl_support1' 127
+$   @ez:seg_gauss	     		'aim_filename' 'tmp_filename' 'ipl_lower1' 'ipl_upper1' 'ipl_sigma1' 'ipl_support1' 127
 $
-$! Open/close to limit to largest object 
-$   @ez:open.com					'tmp_filename' 'tmp_filename' 'open_dist' 2% 
-$   @ez:close.com					'tmp_filename' 'tmp_filename' 'close_dist' 'close_delta'
+$! Open/close to limit to largest object and smooth 
+$   @ez:open					'tmp_filename' 'tmp_filename' 'open_dist' 2% 
+$   @ez:close					'tmp_filename' 'tmp_filename' 'close_dist' 'close_delta'
 $
 $! Fill in the lost slices on the border and convert to gobj
-$   @ez:boundbox_z_fill_offset.com	'tmp_filename' 'specimen_mask' 'fill_offset'
-$   @ez:aim_to_gobj.com        		'specimen_mask' 'specimen_gobj'
+$   @ez:boundbox_z_fill_offset	'tmp_filename' 'specimen_mask' 'fill_offset'
+$   @ez:aim_to_gobj        		'specimen_mask' 'specimen_gobj'
 $
+$!-------------------------------------------------------------
+$! STEP 3:  Segment and 3D rendering
+$!-------------------------------------------------------------
 $! Seg bone only for 3D rendering
-$   @ez:apply_gobj.com				'aim_filename' 'specimen_gobj' 'tmp_filename' 
-$   @ez:seg_gauss.com	     		'tmp_filename' 'tmp_filename' 'ipl_lower0' 'ipl_upper0' 'ipl_sigma0' 'ipl_support0' 127
-$   @ez:complab.com	         		'tmp_filename' 'seg_filename' 1 1 127
+$   @ez:apply_gobj				'aim_filename' 'specimen_gobj' 'tmp_filename' 
+$   @ez:seg_gauss	     		'tmp_filename' 'tmp_filename' 'ipl_lower0' 'ipl_upper0' 'ipl_sigma0' 'ipl_support0' 127
+$   @ez:complab	         		'tmp_filename' 'seg_filename' 1 1 127
 $
 $! Print 3D to TIF
 $   print3d:
@@ -90,11 +102,11 @@ $   say "uct_3d_batch ''preset_filename' ''seg_filename' ''tif_filename'"
 $   uct_3d_batch 'preset_filename' 'seg_filename' 'tif_filename'
 $   copy 'tif_filename' 'tif_dir'
 $
-$! Finish:
+$!-------------------------------------------------------------
+$! STEP 4:  Cleanup
+$!-------------------------------------------------------------
 $   purge/log 'location'
-$   delete/log 'tmp_filename';*
-$   rename/log 'seg_filename' 'seg_filename'  
-$   rename/log 'specimen_gobj' 'specimen_gobj'  
+$   delete/log 'tmp_filename';* 
 $!
 $ say "!! EZV6_UTKA_INIT.COM: completed"
 $ say "=========================================================="

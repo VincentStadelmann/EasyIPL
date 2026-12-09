@@ -1,7 +1,7 @@
 $ @ez:init
 $
 $ say "******************************************************************************"            
-$ say " EZV6_TKA_MORPHO.COM
+$ say " EZV6_UTKA_MORPHO.COM
 $ say " 
 $ say " COPYRIGHTS:
 $ say "  Written by: Vincent Stadelmann 2018.10.20
@@ -28,7 +28,7 @@ $   location      ==  f$parse(ipl_isq,,,"device") + f$parse(ipl_isq,,,"directory
 $
 $! Filenames
 $   show_filenames :== false
-$   @ue:ezv6_tka_filenames.com
+$   @ue:ezv6_tka_filenames
 $
 $! Remove spaces in parameters
 $   ipl_misc1_0 = f$edit(ipl_misc1_0, "trim,collapse") 
@@ -36,7 +36,7 @@ $   call get_list_length n_sides 'ipl_misc1_0'
 $   sh sym n_sides
 $
 $! Get aim headers (sample name) for exports
-$   @ez:get_aim_header.com		'aim_filename' aim
+$   @ez:get_aim_header		'aim_filename' aim
 $!
 $   if (ipl_misc1_1 .eqs "T") then goto visualize
 $
@@ -70,13 +70,13 @@ $      gobj__exists = f$search(bone_cond_gobj_j)
 $      sh sym gobj__exists
 $      if (gobj__exists .nes. "")
 $        then 
-$          @ez:compute_bone.com		    'aim_filename' 'seg_filename' 'bone_cond_gobj_j'
-$          @ez:compute_dt_th.com		'seg_filename' 'bone_cond_dt_j' 'bone_cond_histo_j' 'bone_cond_gobj_j' 
-$          @ez:export_results.com		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
+$          @ez:compute_bone		    'aim_filename' 'seg_filename' 'bone_cond_gobj_j'
+$          @ez:compute_dt_th		'seg_filename' 'bone_cond_dt_j' 'bone_cond_histo_j' 'bone_cond_gobj_j' 
+$          @ez:export_results		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
 $        else
 $          say "!! No GOBJ found for ROI ''roi' !!"
-$          @ez:init_db_entry.com	    'aim_filename' 
-$          @ez:export_results.com		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
+$          @ez:init_db_entry	    'aim_filename' 
+$          @ez:export_results		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
 $      endif
 $
 $      say "!! Compute bone below cartilage, side ''side_j'"
@@ -93,13 +93,13 @@ $      gobj__exists = f$search(bone_cart_gobj_j)
 $      sh sym gobj__exists
 $      if (gobj__exists .nes. "")
 $        then 
-$          @ez:compute_bone.com		    'aim_filename' 'seg_filename' 'bone_cart_gobj_j'
-$          @ez:compute_dt_th.com		'seg_filename' 'bone_cart_dt_j' 'bone_cart_histo_j' 'bone_cart_gobj_j' 
-$          @ez:export_results.com		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
+$          @ez:compute_bone		    'aim_filename' 'seg_filename' 'bone_cart_gobj_j'
+$          @ez:compute_dt_th		'seg_filename' 'bone_cart_dt_j' 'bone_cart_histo_j' 'bone_cart_gobj_j' 
+$          @ez:export_results		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
 $        else
 $          say "!! No GOBJ found for ROI ''roi' !!"
-$          @ez:init_db_entry.com	    'aim_filename' 
-$          @ez:export_results.com		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
+$          @ez:init_db_entry	    'aim_filename' 
+$          @ez:export_results		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
 $      endif
 $
 $      say "!! Compute bone below defect, side ''side_j'"
@@ -116,13 +116,13 @@ $      gobj__exists = f$search(bone_def_gobj_j)
 $      sh sym gobj__exists
 $      if (gobj__exists .nes. "")
 $        then 
-$          @ez:compute_bone.com		    'aim_filename' 'seg_filename' 'bone_def_gobj_j'
-$          @ez:compute_dt_th.com		'seg_filename' 'bone_def_dt_j' 'bone_def_histo_j' 'bone_def_gobj_j' 
-$          @ez:export_results.com		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
+$          @ez:compute_bone		    'aim_filename' 'seg_filename' 'bone_def_gobj_j'
+$          @ez:compute_dt_th		'seg_filename' 'bone_def_dt_j' 'bone_def_histo_j' 'bone_def_gobj_j' 
+$          @ez:export_results		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
 $        else
 $          say "!! No GOBJ found for ROI ''roi' !!"
-$          @ez:init_db_entry.com	    'aim_filename' 
-$          @ez:export_results.com		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
+$          @ez:init_db_entry	    'aim_filename' 
+$          @ez:export_results		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
 $      endif
 $
 $     if (j .lt. n_sides) then goto j_loop0 ! repeat step0 for other side
@@ -153,14 +153,14 @@ $      gobj__exists = f$search(cort_cond_gobj_j)
 $      sh sym gobj__exists
 $      if (gobj__exists .nes. "")
 $        then 
-$          @ez:compute_bone.com		    'aim_filename' 'seg_filename' 'cort_cond_gobj_j'
-$          @ez:compute_dt_th.com		'cort_mask' 'cort_cond_dt_j' 'cort_cond_histo_j' 'cort_cond_gobj_j' 
-$          @ez:export_results.com		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
+$          @ez:compute_bone		    'aim_filename' 'seg_filename' 'cort_cond_gobj_j'
+$          @ez:compute_dt_th		'cort_mask' 'cort_cond_dt_j' 'cort_cond_histo_j' 'cort_cond_gobj_j' 
+$          @ez:export_results		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
 $        else
 $          say "!! No GOBJ found for ROI ''roi' !!"
-$          @ez:init_db_entry.com	    'aim_filename' 
-$          @ez:init_db_entry.com	    'seg_filename' 
-$          @ez:export_results.com		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
+$          @ez:init_db_entry	    'aim_filename' 
+$          @ez:init_db_entry	    'seg_filename' 
+$          @ez:export_results		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
 $      endif
 $
 $      say "!! Compute cortical bone below cartilage, side ''side_j'"
@@ -177,14 +177,14 @@ $      gobj__exists = f$search(cort_cart_gobj_j)
 $      sh sym gobj__exists
 $      if (gobj__exists .nes. "")
 $        then 
-$          @ez:compute_bone.com		    'aim_filename' 'seg_filename' 'cort_cart_gobj_j'
-$          @ez:compute_dt_th.com		'cort_mask' 'cort_cart_dt_j' 'cort_cart_histo_j' 'cort_cart_gobj_j' 
-$          @ez:export_results.com		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
+$          @ez:compute_bone		    'aim_filename' 'seg_filename' 'cort_cart_gobj_j'
+$          @ez:compute_dt_th		'cort_mask' 'cort_cart_dt_j' 'cort_cart_histo_j' 'cort_cart_gobj_j' 
+$          @ez:export_results		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
 $        else
 $          say "!! No GOBJ found for ROI ''roi' !!"
-$          @ez:init_db_entry.com	    'aim_filename' 
-$          @ez:init_db_entry.com	    'seg_filename' 
-$          @ez:export_results.com		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
+$          @ez:init_db_entry	    'aim_filename' 
+$          @ez:init_db_entry	    'seg_filename' 
+$          @ez:export_results		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
 $      endif
 $
 $      say "!! Compute cortical bone below defect, side ''side_j'"
@@ -201,14 +201,14 @@ $      gobj__exists = f$search(cort_def_gobj_j)
 $      sh sym gobj__exists
 $      if (gobj__exists .nes. "")
 $        then 
-$          @ez:compute_bone.com		    'aim_filename' 'seg_filename' 'cort_def_gobj_j'
-$          @ez:compute_dt_th.com		'cort_mask' 'cort_def_dt_j' 'cort_def_histo_j' 'cort_def_gobj_j' 
-$          @ez:export_results.com		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
+$          @ez:compute_bone		    'aim_filename' 'seg_filename' 'cort_def_gobj_j'
+$          @ez:compute_dt_th		'cort_mask' 'cort_def_dt_j' 'cort_def_histo_j' 'cort_def_gobj_j' 
+$          @ez:export_results		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
 $        else
 $          say "!! No GOBJ found for ROI ''roi' !!"
-$          @ez:init_db_entry.com	    'aim_filename' 
-$          @ez:init_db_entry.com	    'seg_filename' 
-$          @ez:export_results.com		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
+$          @ez:init_db_entry	    'aim_filename' 
+$          @ez:init_db_entry	    'seg_filename' 
+$          @ez:export_results		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
 $      endif
 $
 $     if (j .lt. n_sides) then goto j_loop1 ! repeat step1 for other side
@@ -239,14 +239,14 @@ $      gobj__exists = f$search(trab_cond_gobj_j)
 $      sh sym gobj__exists
 $      if (gobj__exists .nes. "")
 $        then 
-$          @ez:compute_bone.com		    'aim_filename' 'seg_filename' 'trab_cond_gobj_j'
-$          @ez:compute_dt_th.com		'seg_filename' 'trab_cond_dt_j' 'trab_cond_histo_j' 'trab_cond_gobj_j' 
-$          @ez:export_results.com		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
+$          @ez:compute_bone		    'aim_filename' 'seg_filename' 'trab_cond_gobj_j'
+$          @ez:compute_dt_th		'seg_filename' 'trab_cond_dt_j' 'trab_cond_histo_j' 'trab_cond_gobj_j' 
+$          @ez:export_results		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
 $        else
 $          say "!! No GOBJ found for ROI ''roi' !!"
-$          @ez:init_db_entry.com	    'aim_filename' 
-$          @ez:init_db_entry.com	    'seg_filename' 
-$          @ez:export_results.com		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
+$          @ez:init_db_entry	    'aim_filename' 
+$          @ez:init_db_entry	    'seg_filename' 
+$          @ez:export_results		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
 $      endif
 $
 $      say "!! Compute trab bone below cartilage, side ''side_j'"
@@ -263,14 +263,14 @@ $      gobj__exists = f$search(trab_cart_gobj_j)
 $      sh sym gobj__exists
 $      if (gobj__exists .nes. "")
 $        then 
-$          @ez:compute_bone.com		    'aim_filename' 'seg_filename' 'trab_cart_gobj_j'
-$          @ez:compute_dt_th.com		'seg_filename' 'trab_cart_dt_j' 'trab_cart_histo_j' 'trab_cart_gobj_j' 
-$          @ez:export_results.com		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
+$          @ez:compute_bone		    'aim_filename' 'seg_filename' 'trab_cart_gobj_j'
+$          @ez:compute_dt_th		'seg_filename' 'trab_cart_dt_j' 'trab_cart_histo_j' 'trab_cart_gobj_j' 
+$          @ez:export_results		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
 $        else
 $          say "!! No GOBJ found for ROI ''roi' !!"
-$          @ez:init_db_entry.com	    'aim_filename' 
-$          @ez:init_db_entry.com	    'seg_filename' 
-$          @ez:export_results.com		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
+$          @ez:init_db_entry	    'aim_filename' 
+$          @ez:init_db_entry	    'seg_filename' 
+$          @ez:export_results		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
 $      endif
 $
 $      say "!! Compute trab bone under defect, side ''side_j'"
@@ -287,14 +287,14 @@ $      gobj__exists = f$search(trab_def_gobj_j)
 $      sh sym gobj__exists
 $      if (gobj__exists .nes. "")
 $        then 
-$          @ez:compute_bone.com		    'aim_filename' 'seg_filename' 'trab_def_gobj_j'
-$          @ez:compute_dt_th.com		'seg_filename' 'trab_def_dt_j' 'trab_def_histo_j' 'trab_def_gobj_j' 
-$          @ez:export_results.com		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
+$          @ez:compute_bone		    'aim_filename' 'seg_filename' 'trab_def_gobj_j'
+$          @ez:compute_dt_th		'seg_filename' 'trab_def_dt_j' 'trab_def_histo_j' 'trab_def_gobj_j' 
+$          @ez:export_results		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
 $        else
 $          say "!! No GOBJ found for ROI ''roi' !!"
-$          @ez:init_db_entry.com	    'aim_filename' 
-$          @ez:init_db_entry.com	    'seg_filename' 
-$          @ez:export_results.com		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
+$          @ez:init_db_entry	    'aim_filename' 
+$          @ez:init_db_entry	    'seg_filename' 
+$          @ez:export_results		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
 $      endif
 $
 $     if (j .lt. n_sides) then goto j_loop2 ! repeat step2 for other side
@@ -329,18 +329,18 @@ $      gobj__exists = f$search(roi_gobj_j)
 $      sh sym gobj__exists
 $      if (gobj__exists .nes. "")
 $        then 
-$          @ez:compute_bone.com		    'aim_filename' 'roi_mask_j' 'roi_gobj_j'
-$          @ez:compute_dt_th.com		'roi_mask_j' 'roi_dt_j' 'roi_histo_j' 'roi_gobj_j' 
-$          @ez:get_tri_svth.com	        'surf_mask_j' condyle 1,1,1 
+$          @ez:compute_bone		    'aim_filename' 'roi_mask_j' 'roi_gobj_j'
+$          @ez:compute_dt_th		'roi_mask_j' 'roi_dt_j' 'roi_histo_j' 'roi_gobj_j' 
+$          @ez:get_tri_svth	        'surf_mask_j' condyle 1,1,1 
 $          icalc 'condyle__surf' / 2
 $          surface == icalc_out
-$          @ez:export_results.com		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
+$          @ez:export_results		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
 $        else
 $          say "!! No GOBJ found for ROI ''roi' !!"
-$          @ez:init_db_entry.com	    'aim_filename' 
-$          @ez:init_db_entry.com	    'seg_filename' 
+$          @ez:init_db_entry	    'aim_filename' 
+$          @ez:init_db_entry	    'seg_filename' 
 $          surface == "-"
-$          @ez:export_results.com		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
+$          @ez:export_results		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
 $      endif
 $
 $     if (j .lt. n_sides) then goto j_loop3 ! repeat step3 for other side
@@ -377,22 +377,22 @@ $      gobj__exists = f$search(cart_gobj_j)
 $      sh sym gobj__exists
 $      if (gobj__exists .nes. "")
 $        then 
-$           @ez:compute_bone.com		'aim_filename' 'cart_mask_j' 'cart_gobj_j'
-$           @ez:compute_dt_th.com		'cart_mask_j' 'cart_dt_j' 'cart_histo_j' 'cart_gobj_j' 
-$           @ez:get_tri_svth.com	    'cart_surf_mask_j' cart 1,1,1 
+$           @ez:compute_bone		'aim_filename' 'cart_mask_j' 'cart_gobj_j'
+$           @ez:compute_dt_th		'cart_mask_j' 'cart_dt_j' 'cart_histo_j' 'cart_gobj_j' 
+$           @ez:get_tri_svth	    'cart_surf_mask_j' cart 1,1,1 
 $           icalc 'cart__surf' / 2
 $           surface == icalc_out
-$           @ez:export_results.com	    'aim_filename' 'results_filename' 'template_filename' "roi,surface"
+$           @ez:export_results	    'aim_filename' 'results_filename' 'template_filename' "roi,surface"
 $
 $           ! cart thickness histogram
-$           @ez:histogram.com		     'cart_dt_j' 'cart_dt_histo_j' 'cart_gobj_j' 1 0,200,50 7 ! in mm units
+$           @ez:histogram		     'cart_dt_j' 'cart_dt_histo_j' 'cart_gobj_j' 1 0,200,50 7 ! in mm units
 $           copy/log 'cart_dt_histo_j' 'histo_dir''aim__samp_namet'_cart_dt_'side_j'.histo
 $           copy/log 'cart_dt_histo_j' 'histo_dir''aim__samp_no'_cart_dt_'side_j'.histo
 $        else
-$           @ez:init_db_entry.com	    'aim_filename' 
-$           @ez:init_db_entry.com	    'seg_filename' 
+$           @ez:init_db_entry	    'aim_filename' 
+$           @ez:init_db_entry	    'seg_filename' 
 $           surface == "-"
-$           @ez:export_results.com		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
+$           @ez:export_results		'aim_filename' 'results_filename' 'template_filename' "roi,surface"
 $      endif
 $
 $     if (j .lt. n_sides) then goto j_loop4 ! repeat step4 for other side
@@ -425,18 +425,18 @@ $      gobj__exists = f$search(defect_gobj_j)
 $      sh sym gobj__exists
 $      if (gobj__exists .nes. "")
 $        then 
-$           @ez:compute_bone.com		'aim_filename' 'defect_mask_j' 'defect_gobj_j'
-$           @ez:compute_dt_th.com		'defect_mask_j' 'def_dt_j' 'def_histo_j' 'defect_gobj_j' 
-$           @ez:get_tri_svth.com	    'defect_mask_j' defect 1,1,1 
+$           @ez:compute_bone		'aim_filename' 'defect_mask_j' 'defect_gobj_j'
+$           @ez:compute_dt_th		'defect_mask_j' 'def_dt_j' 'def_histo_j' 'defect_gobj_j' 
+$           @ez:get_tri_svth	    'defect_mask_j' defect 1,1,1 
 $           icalc 'defect__surf' / 2
 $           surface == icalc_out
-$           @ez:export_results.com	    'aim_filename' 'results_filename' 'template_filename' "roi,surface"
+$           @ez:export_results	    'aim_filename' 'results_filename' 'template_filename' "roi,surface"
 $        else
 $          say "!! No GOBJ found for ROI ''roi' !!"
-$          @ez:init_db_entry.com	    'aim_filename' 
-$          @ez:init_db_entry.com	    'seg_filename' 
+$          @ez:init_db_entry	    'aim_filename' 
+$          @ez:init_db_entry	    'seg_filename' 
 $          surface == "-"
-$          @ez:export_results.com	    'aim_filename' 'results_filename' 'template_filename' "roi,surface"
+$          @ez:export_results	    'aim_filename' 'results_filename' 'template_filename' "roi,surface"
 $      endif
 $
 $     if (j .lt. n_sides) then goto j_loop5 ! repeat step5 for other side
@@ -449,7 +449,7 @@ $
 $ visualize:
 $
 $ say "!! Produce 3D TIF files "
-$    @ez:set_value.com			'bone_filename' 'tmp_filename' -1 0
+$    @ez:set_value			'bone_filename' 'tmp_filename' -1 0
 $
 $!   loop for side (M/L)
 $    j = 0
@@ -462,7 +462,7 @@ $      cart_dt_j__exists = f$search(cart_dt_j)
 $
 $      if (cart_dt_j__exists .nes. "")
 $        then
-$          @ez:add_aims.com    		'tmp_filename' 'cart_dt_j' 'tmp_filename'
+$          @ez:add_aims    		'tmp_filename' 'cart_dt_j' 'tmp_filename'
 $      endif
 $     if (j .lt. n_sides) then goto j_loop6 ! repeat step6 for other side
 $
@@ -482,7 +482,7 @@ $   purge 'tif_dir' ! /log
 $!
 $ say "  "
 $ say "!! Results: ''results_filename'"
-$ say "!! EZV6_EPIC_MORPHO.COM: completed"
+$ say "!! EZV6_UTKA_MORPHO.COM: completed"
 $ say "=========================================================="
 $ exit
 $

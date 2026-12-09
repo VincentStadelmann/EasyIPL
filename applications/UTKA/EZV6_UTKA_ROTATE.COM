@@ -23,15 +23,11 @@ $! Parse inputs
 $   filename 	  ==  f$parse(ipl_isq,,,"name")
 $   location      ==  f$parse(ipl_isq,,,"device") + f$parse(ipl_isq,,,"directory")
 $
-$   sh sym IPL_MISC1_*
-$
-$! Filenames
-$   @ue:ezv6_utka_directories F
-$   @ue:ezv6_utka_filenames F
-$
+$! Parse parameters
+$   sh sym ipl_misc1_*
 $	rotation_axis = f$edit(ipl_misc1_0,"trim,upcase")
 $	rotation_angle = f$edit(ipl_misc1_1,"trim")
-$	
+$
 $   call get_list_length rotation_count 'rotation_axis'
 $   call get_list_length angle_count 'rotation_angle'
 $   sh sym rotation_axis
@@ -52,16 +48,25 @@ $     if (rotation_index .lt. rotation_count) then goto validate_rotation_loop
 $
 $   rotation_inputs_valid:
 $
+$! Filenames
+$   @ue:ezv6_utka_directories F
+$   @ue:ezv6_utka_filenames F
+$
+$! Log process
+$   @ez:data_logger 'PROCESSING_LOG' 'EZV6_UTKA_ROTATE' 'ipl_isq' "rotation_axis,rotation_angle"
+$
 $!-------------------------------------------------------------
-$! STEP 1:  Rotate 
+$! STEP 1:  Cut AIM
 $!-------------------------------------------------------------
-$! Get aim
 $   if (ipl_misc1_2 .eqs. "T") 
 $     then 
-$	    @ez:isq_to_aim_gobjfit.com 'ipl_isq' 'ipl_gobj0' 'aim_filename' 0 true
+$	    @ez:isq_to_aim_gobjfit 'ipl_isq' 'ipl_gobj0' 'aim_filename' 0 true
 $   endif
 $
-$! Rotate and Cut out 
+$!-------------------------------------------------------------
+$! STEP 2: Rotate loops
+$!-------------------------------------------------------------
+$! 
 $!  make a rotation matrix, apply it to the AIM, then cut out the image
 $   if (rotation_count .eq. 0) then goto no_rotation
 $
@@ -74,8 +79,8 @@ $     rotate_angle = f$edit(f$element(rotation_index,",",rotation_angle),"trim")
 $
 $     rotation_instruction = "ROT_"+rotate_axis+":"+rotate_angle
 $
-$     @ez:make_tmat.com         'rotation_tmat' 'rotation_instruction'
-$     @ez:transform.com         'rotate_input' 'rotation_tmat' 'tmp_filename'
+$     @ez:make_tmat         'rotation_tmat' 'rotation_instruction'
+$     @ez:transform         'rotate_input' 'rotation_tmat' 'tmp_filename'
 $
 $     rotate_input = tmp_filename
 $     rotation_index = rotation_index + 1
@@ -85,16 +90,19 @@ $
 $   no_rotation:
 $     copy/log          'aim_filename' 'tmp_filename'
 $
+$!-------------------------------------------------------------
+$! STEP 3: Convert to ISQ
+$!-------------------------------------------------------------
 $   rotation_done:
-$     @ez:boundbox.com          'tmp_filename' 'tmp_filename'
-$	  @ez:set_header.com	    'tmp_filename' 'rot_aim_filename' 'vec_0' 'vec_0'
-$ 	  @ez:aim_to_isq.com	    'rot_aim_filename' 'rot_isq_filename' true false
+$     @ez:boundbox          'tmp_filename' 'tmp_filename'
+$	  @ez:set_header	    'tmp_filename' 'rot_aim_filename' 'vec_0' 'vec_0'
+$ 	  @ez:aim_to_isq	    'rot_aim_filename' 'rot_isq_filename' true false
 $
 $!-------------------------------------------------------------
-$! STEP 7:  Cleanup
+$! STEP 4:  Cleanup
 $!-------------------------------------------------------------
 $ 
-$   completed:
+$  completed:
 $   purge 'location' ! /log
 $
 $!

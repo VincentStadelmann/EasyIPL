@@ -56,9 +56,8 @@ $   sh sym apply_gobj_tf
 $   sh sym ipl_misc*
 $
 $! Log process
-$   @ez:data_logger 'PROCESSING_LOG' "EZV6_UTKA_INIT" 'ipl_isq' "ipl_misc1_0,ipl_misc1_1,ipl_misc1_2"
+$   @ez:data_logger 'processing_log' "EZV6_UTKA_INIT" 'ipl_isq' "ipl_misc1_0,ipl_misc1_1,ipl_misc1_2"
 $
-$ exit
 $ goto next
 $ next:
 $
@@ -67,9 +66,9 @@ $! STEP 1:  Cut AIM
 $!-------------------------------------------------------------
 $  if (apply_gobj_tf .eqs. "T")
 $   then
-$    copy/log 'ipl_gobj0' 'cyl_gobj'
-$    @ez:isq_to_aim_gobjfit		'ipl_isq' 'cyl_gobj' 'tmp_filename'
-$    @ez:apply_gobj				'tmp_filename' 'cyl_gobj' 'aim_filename'  'peel_dist'
+$    copy/log 'ipl_gobj0' 'init_gobj'
+$    @ez:isq_to_aim_gobjfit		'ipl_isq' 'init_gobj' 'tmp_filename'
+$    @ez:apply_gobj				'tmp_filename' 'init_gobj' 'aim_filename'  'peel_dist'
 $  else
 $    @ez:isq_to_aim		        'ipl_isq' 'aim_filename'
 $  endif
@@ -85,8 +84,8 @@ $   @ez:open					'tmp_filename' 'tmp_filename' 'open_dist' 2%
 $   @ez:close					'tmp_filename' 'tmp_filename' 'close_dist' 'close_delta'
 $
 $! Fill in the lost slices on the border and convert to gobj
-$   @ez:boundbox_z_fill_offset	'tmp_filename' 'specimen_mask' 'fill_offset'
-$   @ez:aim_to_gobj        		'specimen_mask' 'specimen_gobj'
+$   @ez:boundbox_z_fill_offset	'tmp_filename' 'tmp_filename' 'fill_offset'
+$   @ez:aim_to_gobj        		'tmp_filename' 'specimen_gobj'
 $
 $!-------------------------------------------------------------
 $! STEP 3:  Segment and 3D rendering
@@ -98,7 +97,8 @@ $   @ez:complab	         		'tmp_filename' 'seg_filename' 1 1 127
 $
 $! Print 3D to TIF
 $   print3d:
-$   say "uct_3d_batch ''preset_filename' ''seg_filename' ''tif_filename'"
+$   say "!! 3D rendering with "
+$   say "$ uct_3d_batch ''preset_filename' ''seg_filename' ''tif_filename'"
 $   uct_3d_batch 'preset_filename' 'seg_filename' 'tif_filename'
 $   copy 'tif_filename' 'tif_dir'
 $

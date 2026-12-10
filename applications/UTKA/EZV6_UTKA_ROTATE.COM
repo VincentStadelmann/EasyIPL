@@ -53,7 +53,7 @@ $   @ue:ezv6_utka_directories F
 $   @ue:ezv6_utka_filenames F
 $
 $! Log process
-$   @ez:data_logger 'PROCESSING_LOG' 'EZV6_UTKA_ROTATE' 'ipl_isq' "rotation_axis,rotation_angle"
+$   @ez:data_logger 'processing_log' "EZV6_UTKA_ROTATE" 'ipl_isq' "rotation_axis,rotation_angle"
 $
 $!-------------------------------------------------------------
 $! STEP 1:  Cut AIM

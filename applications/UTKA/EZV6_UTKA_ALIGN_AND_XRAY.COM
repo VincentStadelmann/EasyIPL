@@ -71,13 +71,12 @@ $! STEP 4:  Segment and 3D rendering
 $!-------------------------------------------------------------
 $! Segment and keep largest object
 $   @ez:seg_gauss	     		'aligned_filename' 'tmp_filename' 'ipl_lower0' 'ipl_upper0' 'ipl_sigma0' 'ipl_support0' 127
-$   @ez:complab	         		'tmp_filename' 'seg_filename' 1 1 127
+$   @ez:complab	         		'tmp_filename' 'aligned_seg_filename' 1 1 127
 $
 $! 3D rendering and TIF
-$   @ez:get_aim_info            'seg_filename' scan
-$   uct_3d_batch 				'preset_filename' 'seg_filename' 'tif0_filename'
-$   copy/log 					'tif0_filename' 'tif_dir''scan__samp_namet'_seg.TIF 
-$   copy/log 					'tif0_filename' 'tif_dir''scan__samp_no'_'scan__meas_no'_seg0.TIF 
+$   @ez:get_aim_info            'aligned_seg_filename' scan
+$   uct_3d_batch 				'preset_filename' 'aligned_seg_filename' 'aligned_tif_filename'
+$   copy/log 					'aligned_tif_filename' 'tif_dir''scan__samp_namet'_aln.TIF 
 $
 $!-------------------------------------------------------------
 $! STEP 5:  Cleanup

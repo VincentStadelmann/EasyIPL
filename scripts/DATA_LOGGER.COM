@@ -27,8 +27,6 @@ $ say "!! DATA_LOGGER.COM:"
 $ say "=========================================================="
 $!*
 $
-$ sh sym ipl_misc*
-$
 $ if (p1 .eqs. "") then goto terminate
 $ if (p2 .eqs. "") then goto terminate
 $ if (p3 .eqs. "") then goto terminate
@@ -59,11 +57,8 @@ $ __dl_index = 0
 $
 $ write_parameter_loop:
 $   __dl_name = f$element(__dl_index,",",p4)
-$   sh sym __dl_name
 $   if (__dl_name .eqs. ",") then goto close_command_file
-$   __dl_value = "'''__dl_name''"
-$   sh sym __dl_value
-$   __dl_command = "$ write output_file """ + __dl_name + ": ''" + __dl_name + "'" + """"
+$   __dl_command = "$ write output_file """ + __dl_name + ": " + "'" + "'" + __dl_name + "'" + """"
 $   write createcmdfile __dl_command
 $   __dl_index = __dl_index + 1
 $   goto write_parameter_loop

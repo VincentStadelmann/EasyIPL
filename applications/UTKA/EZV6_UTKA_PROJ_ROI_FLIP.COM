@@ -36,20 +36,12 @@ $   filename 		   ==  f$parse(ipl_isq,,,"name")
 $   location 		   ==  f$parse(ipl_isq,,,"device") + f$parse(ipl_isq,,,"directory")
 $
 $! Already switch to the Y namespace
-$   filename           ==  "Y"+f$string(f$extract(1,7,filename))
+$!   filename           ==  "Y"+f$string(f$extract(1,7,filename))
 $
 $! Directories & filenames
 $   @ue:ezv6_utka_directories T
 $   @ue:ezv6_utka_filenames T
-$
-$! Read aligned image filename from file
-$!    @'location'aligned_file_info.txt 
-$!    sh sym aligned_isq_filename
-$!    if (aligned_isq_filename .eqs. "") then goto missing_aligned_filename
-$
-$! If no file or no value -> get file info from MeasNo)
-$!   @ue:evalv6_start_get_file_sample_name 'ipl_measno'
-$!   if file .eqs. "" then goto file_not_found
+$   @ue:ezv6_utka_roi_filenames T
 $ 
 $!-------------------------------------------------------------
 $! Adjust names based on M/L sides
@@ -57,22 +49,19 @@ $!-------------------------------------------------------------
 $
 $! Check that suffix is either M or L 
 $  	call is_in_list 'ipl_misc1_1' "M","L" suffix_check 
-$   if (suffix_check .eqs. "FALSE") 
-$     then 
-$       say "Suffix ''ipl_misc1_1' is not M or L"
-$       goto suffix_invalid
-$     else
-$       side = ipl_misc1_1
-$   endif 
+$   if (suffix_check .eqs. "FALSE") then goto suffix_invalid
+$   side == ipl_misc1_1
 $
-$!  Make a copy of ipl_gobj0 with side as suffix
-$   ipl_gobj0_side  = ipl_gobj0 - ".GOBJ" + "_''side'.GOBJ"
-$   copy/log 'ipl_gobj0' 'ipl_gobj0_side'
+$! Make a copy of ipl_gobj0 with side as suffix
+$   xray_gobj  == ipl_gobj0 - ".GOBJ" + "_''side'.GOBJ"
+$   copy/log 'ipl_gobj0' 'xray_gobj'
 $
-$! Adjust output names:
-$   yroi_filename  == yroi_filename - "_YROI.AIM"  + "_''side'.AIM"
-$   yroi_gobj      == yroi_gobj - "_YROI.GOBJ" + "_''side'.GOBJ"
-$   sh sym yroi*
+$! Replace SIDE in filenames:
+$   y_roi_filename      == y_roi_filename - "_side.aim"  + "_''side'.aim"
+$   y_roi_gobj          == y_roi_gobj - "_side.gobj" + "_''side'.gobj"
+$   y_roi_vis_filename  == y_roi_vis_filename - "_side.aim" + "_''side'.aim"
+$   y_roi_tif_filename  == y_roi_tif_filename - "_side.aim" + "_''side'.aim"
+$   sh sym y_roi*
 $
 $ goto next
 $ next:
@@ -88,67 +77,63 @@ $! Calc max height = posz + dimz for projection of x_gobj
 $   icalc 'aln__dim_z'+'aln__pos_z'
 $   max_height = icalc_out
 $
-$! Scale xray gobj in Z -> column that contains repeat ROI until max height
-$   @ez:create_aim			'tmp_filename' 'rot__pos' 'rot__dim' 'rot__off' 'rot__els' char 127
-$   @ez:scale	        	'ipl_gobj0_side' 'xroi_gobj' 1 1,1,'max_height' true
-$   @ez:apply_gobj	    	'tmp_filename' 'xroi_gobj' 'xroi_filename' 0 0
-$   @ez:aim_to_gobj        	'xroi_filename' 'xroi_gobj'
+$! scale xray gobj in z -> column that contains repeat roi until max height
+$   @ez:create_aim			'tmp_filename' 'aln__pos' 'aln__dim' 'aln__off' 'aln__els' char 127
+$   @ez:scale	        	'xray_gobj' 'xproj_roi_gobj' 1 1,1,'max_height' true
+$   @ez:apply_gobj	    	'tmp_filename' 'xproj_roi_gobj' 'xproj_roi_filename' 0 0
+$   @ez:aim_to_gobj        	'xproj_roi_filename' 'xproj_roi_gobj'
 $
 $! Check if ROI only
 $   if (ipl_misc1_0 .eqs "T") then goto roi_only
 $
 $!-------------------------------------------------------------
-$! STEP 1:  Flip aligned AIM and create Y ISQ
+$! STEP 2:  Flip aligned AIM and create Y ISQ
 $!-------------------------------------------------------------
-$   @ez:make_tmat			'flip_xy_tmat' ROT_X:-90
+$   @ez:make_tmat			'flip_xy_tmat' rot_x:-90
 $   @ez:transform			'aligned_filename'  'flip_xy_tmat' 'tmp_filename' 
-$   @ez:set_header	       	'tmp_filename' 'aim_filename' 
-$   @ez:aim_to_isq			'aim_filename' 'isq_filename' true false
+$   @ez:set_header	       	'tmp_filename' 'y_aim_filename' 
+$   @ez:aim_to_isq			'y_aim_filename' 'y_isq_filename' true false
 $
 $!-------------------------------------------------------------
-$! STEP 2:  Make overall GOBJ  "Yxxxx.GOBJ" 
+$! STEP 3:  Make overall GOBJ  in Y orientation
 $!-------------------------------------------------------------
-$   @ez:get_geometry     'aim_filename' aim 
-$   @ez:create_aim           'tmp_filename' 'aim__pos' 'aim__dim' 'aim__offset' 'aim__elsize'
-$   @ez:aim_to_gobj      'tmp_filename' 'org_gobj'
+$   @ez:get_geometry        'y_aim_filename' yaim 
+$   @ez:create_aim          'tmp_filename' 'yaim__pos' 'yaim__dim' 'yaim__offset' 'yaim__elsize'
+$   @ez:aim_to_gobj         'tmp_filename' 'y_org_gobj'
 $
 $!-------------------------------------------------------------
-$! STEP 3:  Segment bone for visualizations
+$! STEP 4:  Segment bone for visualizations
 $!-------------------------------------------------------------
-$   @ez:seg_gauss	     	'aim_filename' 'seg_filename' 'ipl_lower0' 'ipl_upper0' 'ipl_sigma0' 'ipl_support0' 127
-$   @ez:complab_vol			'seg_filename' 'tmp_filename' 2% 100%
-$   @ez:boundbox	  		'tmp_filename' 'bone_filename' 0
+$   @ez:seg_gauss	     	'y_aim_filename' 'y_seg_filename' 'ipl_lower0' 'ipl_upper0' 'ipl_sigma0' 'ipl_support0' 127
+$   @ez:complab_vol			'y_seg_filename' 'tmp_filename' 2% 100%
+$   @ez:boundbox	  		'tmp_filename' 'y_bone_filename' 0
 $
+$!-------------------------------------------------------------
+$! STEP 5:  Flip GOBJs 
+$!-------------------------------------------------------------
 $
 $! Jump here if rotated image already made
 $  roi_only:
 $
-$! Flip in Y :
-$   @ez:transform			'xroi_filename'  'flip_xy_tmat' 'tmp_filename' 1 0
-$   @ez:set_header	       	'tmp_filename' 'yroi_filename' 'vec_0' 'vec_0'
-$   @ez:aim_to_gobj        	'yroi_filename' 'yroi_gobj'
-
-
-$
+$! Flip ROI in Y :
+$   @ez:transform			'xproj_roi_filename'  'flip_xy_tmat' 'tmp_filename' 1 0
+$   @ez:set_header	       	'tmp_filename' 'y_roi_filename' 'vec_0' 'vec_0'
+$   @ez:aim_to_gobj        	'y_roi_filename' 'y_roi_gobj'
 $
 $!-------------------------------------------------------------
-$! STEP 5:  Visualisation in 3D
+$! STEP 6:  Visualisation in 3D
 $!-------------------------------------------------------------
 $
 $! Visualize condyles ROIs
-$    vis_filename  == vis1_filename - "_ROI.AIM" + "_''ipl_misc1_1'.AIM"
-$    tif_filename  == tif1_filename - "_ROI.TIF" + "_''ipl_misc1_1'.TIF"
-$    sh sym vis_filename
-$    sh sym tif_filename
+$   @ez:set_value_gobj		'y_bone_filename' 'y_roi_vis_filename' 'y_roi_gobj' 100,127,0
 $
-$    @ez:set_value_gobj		'bone_filename' 'vis_filename' 'yroi_gobj' 100,127,0
+$   @ez:get_aim_header		'y_bone_filename' scan
+$   uct_3d_batch 'preset1_filename' 'y_roi_vis_filename' 'y_roi_tif_filename'
+$   copy/log 'y_roi_tif_filename' 'tif_dir''scan__samp_namet'_yroi_'side'.tif
 $
-$    @ez:get_aim_header		'aim_filename' scan
-$    uct_3d_batch 'preset1_filename' 'vis_filename' 'tif_filename'
-$    copy/log 'tif_filename' 'tif_dir''scan__samp_namet'_vis1_'ipl_misc1_1'.TIF
-$
-$  goto suffix_invalid
-$  suffix_invalid:
+$!-------------------------------------------------------------
+$! STEP 7:  Cleanup
+$!-------------------------------------------------------------
 $   del 'tmp_filename';*
 $   purge 'location'
 $!
@@ -157,7 +142,13 @@ $ say "!! EZV6_UTKA_PROJ_ROI_FLIP.COM: completed"
 $ say "=========================================================="
 $ exit
 $
+$!-------------------------------------------------------------
 $! Errors handling
+$!-------------------------------------------------------------
+$  suffix_invalid:
+$    say "!! ERROR: Suffix ''ipl_misc1_1' is not M or L"
+$    exit
+$       
 $ file_not_found:
 $   say "!! ERROR: file not found..."
 $   exit

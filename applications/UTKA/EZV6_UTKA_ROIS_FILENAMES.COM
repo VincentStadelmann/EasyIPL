@@ -11,11 +11,17 @@ $	ROOT_FNAME = F$STRING(F$EXTRACT(1,7,FILENAME))
 $   SH SYM ROOT_FNAME
 $
 $!-------------------------------------------------------------
+$! AIMs
+$!-------------------------------------------------------------
+$   BONE_FILENAME     :==  'LOCATION''FILENAME'_BONE.AIM
+$
+$!-------------------------------------------------------------
 $! GOBJs:
 $!-------------------------------------------------------------
 $   ORG_GOBJ          :==  'LOCATION''FILENAME'.GOBJ
 $   TMP_GOBJ          :==  'LOCATION''FILENAME'_TMP.GOBJ
 $   SEG_GOBJ          :==  'LOCATION''FILENAME'_SEGM.GOBJ
+$   BSM_GOBJ          :==  'LOCATION''FILENAME'_BSM.GOBJ
 $   BSM_GOBJ          :==  'LOCATION''FILENAME'_BSM.GOBJ
 $   YROI_GOBJ      	  :==  'LOCATION''FILENAME'_YROI.GOBJ
 $   ROI_GOBJ      	  :==  'LOCATION''FILENAME'_ROI.GOBJ

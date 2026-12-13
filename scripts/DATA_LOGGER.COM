@@ -26,6 +26,10 @@ $ say "=========================================================="
 $ say "!! DATA_LOGGER.COM:"
 $ say "=========================================================="
 $!*
+$ sh sym p1
+$ sh sym p2
+$ sh sym p3
+$ sh sym p4
 $
 $ if (p1 .eqs. "") then goto terminate
 $ if (p2 .eqs. "") then goto terminate

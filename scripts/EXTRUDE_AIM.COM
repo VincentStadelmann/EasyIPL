@@ -77,11 +77,15 @@ $! Get original geo into vec for later
 $   @ez:get_geometry 	'p1' __ea_org_geo 'p5'
 $
 $! Rotate image to put extrusion direction in Z temporarily
-$   if (P3 .eqs. "X") then @ez:make_tmat.com '__ea_tmat_file' "ROT_Y:-90"
-$   if (P3 .eqs. "Y") then @ez:make_tmat.com '__ea_tmat_file' "ROT_X:-90"
-$   if (P3 .eqs. "Z") then @ez:make_tmat.com '__ea_tmat_file' "ROT_Z:0"
-$
-$   @ez:transform 	 	'p1' '__ea_tmat_file' '__ea_tmp_file'
+$   if (P3 .eqs. "Z") 
+$     then 
+$       copy/log            'p1' '__ea_tmp_file'
+$     else
+$        if (P3 .eqs. "X") then @ez:make_tmat.com '__ea_tmat_file' "ROT_Y:-90"
+$        if (P3 .eqs. "Y") then @ez:make_tmat.com '__ea_tmat_file' "ROT_X:-90"       
+$        @ez:transform 	'p1' '__ea_tmat_file' '__ea_tmp_file'
+$   endif
+$   
 $   @ez:get_geometry 	'__ea_tmp_file' __ea_tmp_geo 'p5'
 $   @ez:set_header 		'__ea_tmp_file' '__ea_rot_file' 0,0,0  0,0,0
 $   @ez:get_geometry 	'__ea_rot_file' __ea_rot_geo  'p5'
@@ -96,14 +100,22 @@ $   @ez:scale		    '__ea_xra_gobj' '__ea_sca_gobj' 1 1,1,'__ea_pdv__2' 1
 $
 $ ! create empty aim to fit scaled up gobj
 $   @ez:vector__make    __can__vec_dim '__ea_rot_geo__dim_x' '__ea_rot_geo__dim_y' '__ea_pdv__2'
-$   @ez:make_aim      '__ea_can_file' 0,0,0 '__can__vec_dim' 0,0,0 '__ea_rot_geo__vec_els'
+$   @ez:create_aim      '__ea_can_file' 0,0,0 '__can__vec_dim' 0,0,0 '__ea_rot_geo__vec_els'
 $
 $ ! Apply scaled gobj -> extruded mask
 $   @ez:apply_gobj      '__ea_can_file' '__ea_sca_gobj' '__ea_rxt_file' 0 false
 $
-$  ! move extruded mask back to original position in original space
-$   @ez:set_header 		'__ea_rxt_file' '__ea_tmp_file' '__ea_tmp_geo__vec_pos' '__ea_tmp_geo__vec_off'   ! back to post transform position
-$   @ez:transform       '__ea_tmp_file' '__ea_tmat_file' '__ea_tmp_file' 0 1                              ! inverse transform matrix
+$ ! Move extruded mask back to original position in original space
+$   ! return to post-transform position
+$   @ez:set_header 		'__ea_rxt_file' '__ea_tmp_file' '__ea_tmp_geo__vec_pos' '__ea_tmp_geo__vec_off'   
+$
+$   ! inverse transform 
+$   if (P3 .nes. "Z") 
+$     then 
+$        @ez:transform       '__ea_tmp_file' '__ea_tmat_file' '__ea_tmp_file' 0 1   
+$   endif
+$     
+$  ! return to original position                
 $   if (P3 .eqs. "X") then @ez:vector__make    __ext__vec_pos '__ea_pdv__1' '__ea_org_geo__pos_y' '__ea_org_geo__pos_z'
 $   if (P3 .eqs. "Y") then @ez:vector__make    __ext__vec_pos '__ea_org_geo__pos_x' '__ea_pdv__1' '__ea_org_geo__pos_z'
 $   if (P3 .eqs. "Z") then @ez:vector__make    __ext__vec_pos '__ea_org_geo__pos_x' '__ea_org_geo__pos_y' '__ea_pdv__1'

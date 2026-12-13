@@ -10,6 +10,7 @@ $
 $   PROJ_DIR           :== DK0:[MICROCT.DATA.PROJECTS.UTKA]
 $   TIF_DIR            :== DK0:[MICROCT.DATA.PROJECTS.UTKA.TIF]
 $   HISTO_DIR          :== DK0:[MICROCT.DATA.PROJECTS.UTKA.HISTO]
+$   GOBJ_DIR           :== DK0:[MICROCT.DATA.PROJECTS.UTKA.GOBJ]
 $
 $ if (P1 .eqs. "T")
 $   then 

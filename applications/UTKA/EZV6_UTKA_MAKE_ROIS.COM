@@ -35,9 +35,18 @@ $! Parse inputs
 $   filename 		  ==  f$parse(ipl_isq,,,"name")
 $   location 		  ==  f$parse(ipl_isq,,,"device") + f$parse(ipl_isq,,,"directory")
 $
-$! Filenames
-$   show_filenames :== false
-$   @ue:ezv6_tka_filenames
+$! Directories & filenames
+$   @ue:ezv6_utka_directories T
+$   @ue:ezv6_utka_filenames T
+$   @ue:ezv6_utka_rois_filenames T
+$
+$! Log process
+$   @ez:data_logger 'PROCESSING_LOG' "EZV6_UTKA_MAKE_ROIS" 'ipl_isq' "ipl_misc1_0,ipl_misc1_1,ipl_misc1_2"
+$
+$
+$ say "!-------------------------------------------------------------"
+$ say "! STEP 1: Compute parameters"
+$ say "!-------------------------------------------------------------"
 $
 $! Remove spaces in parameters
 $   ipl_misc1_0 = f$edit(ipl_misc1_0, "trim,collapse") 
@@ -45,11 +54,9 @@ $   ipl_misc1_1 = f$edit(ipl_misc1_1, "trim,collapse")
 $   ipl_misc1_2 = f$edit(ipl_misc1_2, "trim,collapse") 
 $   ipl_misc1_3 = f$edit(ipl_misc1_3, "trim,collapse") 
 $
-$say "!-------------------------------------------------------------"
-$say "! STEP 0: compute parameters"
-$say "!-------------------------------------------------------------"
+$! Parse
+$   call get_list_length n_sides 'ipl_misc1_0'
 $
-$! Retrieve parameters from GUI
 $   cart_op_dist = f$element(0,",",ipl_misc1_1) ! cartilage open distance
 $   cart_op_pc   = f$element(1,",",ipl_misc1_1) ! cartilage open elements %
 $   def_minV_mm  = f$element(2,",",ipl_misc1_1) ! defect min volume mm3
@@ -60,72 +67,64 @@ $   cort_op_pc   = f$element(3,",",ipl_misc1_2) ! cortical open percent
 $   bone_cl_dist = f$element(0,",",ipl_misc1_3) ! bone close distance
 $   bone_cl_pc   = f$element(1,",",ipl_misc1_3) ! bone close percent
 $   bone_cl_delta= f$element(2,",",ipl_misc1_3) ! bone close delta
-$   
-$!   icalc floor(('cort_th_min'-1)/2)            ! cortical open distance
-$!   cort_op_dist = icalc_out
 $
+$   sh sym n_sides
 $   sh sym cart_op_*
 $   sh sym cort_th_m*
 $   sh sym cort_op*
 $   sh sym bone_cl_*
 $   sh sym def_minV_mm
 $
-$   call get_list_length n_sides 'ipl_misc1_0'
-$   sh sym n_sides
 $
 $ goto next
 $ next:
 $
 $! goto visualize 
 $
-$say "!-------------------------------------------------------------"
-$say "! STEP 1:  Bone mask & bone surface mask"
-$say "!-------------------------------------------------------------"
+$ say "!-------------------------------------------------------------"
+$ say "! STEP 2:  Bone mask & bone surface mask"
+$ say "!-------------------------------------------------------------"
 $
+$! Segment image with high threshold
+$   @ez:seg_gauss	     	'aim_filename' 'seg_filename' 'ipl_lower0' 'ipl_upper0' 'ipl_sigma0' 'ipl_support0' 127
 $
-$! Segment bone with low threshold 
-$    @ez:seg_gauss	     	'aim_filename' 'tmp_filename' 'ipl_lower1' 'ipl_upper1' 'ipl_sigma1' 'ipl_support1' 127
-$
-$! Remove small debris 
-$    @ez:complab_vol            'tmp_filename' 'bone_filename' 'bone_cl_pc'
+$! Segment bone with low threshold and remove small debris 
+$   @ez:seg_gauss	     	'aim_filename' 'tmp_filename' 'ipl_lower1' 'ipl_upper1' 'ipl_sigma1' 'ipl_support1' 127
+$   @ez:complab_vol         'tmp_filename' 'bone_filename' 'bone_cl_pc'
 $
 $! Close to have a plain bone mask
-$    @ez:close				'bone_filename' 'bone_mask' 'bone_cl_dist' 'bone_cl_delta'
-$    @ez:boundbox	  		'bone_mask' 'bone_mask' 0
+$    @ez:close				'bone_filename' 'tmp_filename' 'bone_cl_dist' 'bone_cl_delta'
+$    @ez:boundbox	  		'tmp_filename' 'bone_mask' 0
 $    @ez:aim_to_gobj        'bone_mask' 'bone_gobj' 0 0 5
 $
-$
-$say "!-------------------------------------------------------------"
-$say "! STEP 2:  Soft tissues mask"
-$say "!-------------------------------------------------------------"
+$ say "!-------------------------------------------------------------"
+$ say "! STEP 3:  Soft tissues mask"
+$ say "!-------------------------------------------------------------"
 $
 $! Segment soft tissues mask
 $    @ez:seg_gauss	     	'aim_filename' 'tmp_filename' 'ipl_lower2' 'ipl_upper2' 'ipl_support2' 'ipl_sigma2' 127
-$    @ez:mask_off			'tmp_filename' 'bone_mask' 'tmp_filename'     ! 'eval_logfile2'
+$    @ez:mask_off			'tmp_filename' 'bone_mask' 'tmp_filename'     
 $    @ez:open	         	'tmp_filename' 'soft_mask' 'cart_op_dist' 'cart_op_pc'
-$    @ez:complab_slw        'soft_mask' 'soft_mask' 3%                    ! new 2022
+$    @ez:complab_slw        'soft_mask' 'soft_mask' 3%                   
 $    @ez:aim_to_gobj        'soft_mask' 'soft_gobj' 0 0 5
 $
-$say "!-------------------------------------------------------------"
-$say "! STEP 3:  Cortical and trab bone masks"
-$say "!-------------------------------------------------------------"
+$ say "!-------------------------------------------------------------"
+$ say "! STEP 4:  Cortical and trabecular bone masks"
+$ say "!-------------------------------------------------------------"
 $
 $! Create max cortical thickness mask  
-$    @ez:make_surface		'bone_mask' 'cort_max_mask' 0,1,0 'cort_th_max'
-$    @ez:aim_to_gobj       	'cort_max_mask' 'cort_max_gobj' 
+$   @ez:make_surface		'bone_mask' 'cort_max_mask' 0,1,0 'cort_th_max'
+$   @ez:aim_to_gobj       	'cort_max_mask' 'cort_max_gobj' 
 $
-$ ! Create min cort thickness mask
+$! Create min cort thickness mask
 $   @ez:make_surface		'bone_mask' 'cort_min_mask' 0,1,0 'cort_th_min'
 $   @ez:aim_to_gobj        	'cort_min_mask' 'cort_min_gobj' 0 0 5
 $
-$!  Segment with high threshold
-$   @ez:seg_gauss	     	'aim_filename' 'seg_filename' 'ipl_lower0' 'ipl_upper0' 'ipl_sigma0' 'ipl_support0' 127
-$
-$!  Limit cort to max_thickness mask, then add min thickness layer
+$! Limit cort to max_thickness mask, then add min thickness layer
+$! Then remove trabeculae from cortex with open
+$! And add cort_min to close holes
 $   @ez:apply_gobj	        'seg_filename' 'cort_max_gobj' 'tmp_filename' 0 0
 $   @ez:add_aims    		'tmp_filename' 'cort_min_mask' 'tmp_filename'
-$
-$!  Then remove trabeculae with open
 $   @ez:open	            'tmp_filename' 'tmp_filename' 'cort_op_dist' 'cort_op_pc'
 $   @ez:add_aims    		'tmp_filename' 'cort_min_mask' 'tmp_filename'
 $   @ez:complab			    'tmp_filename' 'cort_mask' 
@@ -136,27 +135,32 @@ $   @ez:mask_off			'bone_mask' 'cort_mask' 'tmp_filename'
 $   @ez:open	         	'tmp_filename' 'trab_mask' 2 10% 
 $   @ez:aim_to_gobj        	'trab_mask' 'trab_gobj' 0 0 5
 $
-$say "!-------------------------------------------------------------"
-$say "! STEP 4:  Bone surface / condyle surface / Cartilage"
-$say "!-------------------------------------------------------------"
+$ say "!-------------------------------------------------------------"
+$ say "! STEP 5:  Bone surface / condyle surface / Cartilage"
+$ say "!-------------------------------------------------------------"
 $
 $! Bone upper surface
-$   @ez:make_surface		'bone_mask' 'bone_surf' 0,1,0 -5 
-$   @ez:aim_to_gobj         'bone_surf' 'bone_surf_gobj' 
+$   @ez:make_surface		'bone_mask' 'bone_surf_mask' 0,1,0 -5 
+$   @ez:aim_to_gobj         'bone_surf_mask' 'bone_surf_gobj' 
 $
 $! Create the condyle surface mask
-$   @ez:make_surface		'bone_mask' 'surf_mask'  0,1,0 -'cort_th_min'
-$   @ez:aim_to_gobj         'surf_mask' 'surf_gobj' 0 0 5
+$   @ez:make_surface		'bone_mask' 'condyle_surf_mask'  0,1,0 -'cort_th_min'
+$   @ez:aim_to_gobj         'condyle_surf_mask' 'cond_surf_gobj' 0 0 5
 $
 $! Cartsurf mask: cart + surf masks ie even if no cartilage is there, a layer is kept.
-$   @ez:add_aims    		'soft_mask' 'surf_mask' 'cart_surf_mask'
+$   @ez:add_aims    		'soft_mask' 'cond_surf_gobj' 'cart_surf_mask'
 $   @ez:complab_slw         'cart_surf_mask' 'cart_surf_mask' 3%
 $   @ez:aim_to_gobj         'cart_surf_mask' 'cart_surf_gobj' 0 0 5
 $
-$
-$say "!-------------------------------------------------------------"
-$say "!  STEP 5:  Create joint space ROI for each condyle"
-$say "!-------------------------------------------------------------"
+$ exit
+
+
+$ Stopped here
+
+
+$ say "!-------------------------------------------------------------"
+$ say "!  STEP 6:  Create joint space ROI for each condyle"
+$ say "!-------------------------------------------------------------"
 $
 $!   Get aim geo
 $    @ez:get_geometry		'aim_filename'  aim_geo    
@@ -272,9 +276,9 @@ $      endif
 $      ! repeat step 6 for other side
 $      if (j .lt. n_sides) then goto j_loop6 
 $
-$say "!-------------------------------------------------------------"
-$say "!  STEP 7:  Cartilage / defect masks for each condyle"
-$say "!-------------------------------------------------------------"
+$ say "!-------------------------------------------------------------"
+$ say "!  STEP 7:  Cartilage / defect masks for each condyle"
+$ say "!-------------------------------------------------------------"
 $
 $    @ez:get_geometry		'bone_mask' bone_geo		
 $
@@ -325,9 +329,9 @@ $      endif
 $      ! repeat step 5 for other side
 $      if (j .lt. n_sides) then goto j_loop7 
 $
-$say "!-------------------------------------------------------------"
-$say "! STEP 8:  Project condyle, cartilage and defect GOBJs to bone "
-$say "!-------------------------------------------------------------"
+$ say "!-------------------------------------------------------------"
+$ say "! STEP 8:  Project condyle, cartilage and defect GOBJs to bone "
+$ say "!-------------------------------------------------------------"
 $
 $!   Compute min defect volume min_vol in vx
 $    @ez:get_geometry		'bone_mask' bone_geo		
@@ -368,9 +372,9 @@ $        call suffix_it cort_cart_mask_j 'cort_cart_mask' 'side_j'
 $        call suffix_it cort_cart_gobj_j 'cort_cart_gobj' 'side_j'
 $        sh sym *_j
 $
-$say "!-------------------------------------------------------------"
-$say "!  STEP 8.1:  Project condyle and cartilage  "
-$say "!-------------------------------------------------------------"
+$ say "!-------------------------------------------------------------"
+$ say "!  STEP 8.1:  Project condyle and cartilage  "
+$ say "!-------------------------------------------------------------"
 $        ! full condyle onto bone
 $        @ez:apply_gobj	        'bone_mask' 'yroi_gobj_j' 'bone_cond_mask_j' 0 0
 $        @ez:aim_to_gobj        'bone_cond_mask_j' 'bone_cond_gobj_j' 0 0 5
@@ -395,9 +399,9 @@ $        ! cartilage onto cort
 $        @ez:apply_gobj	        'cort_mask' 'cart_proj_gobj_j' 'cort_cart_mask_j' 0 0
 $        @ez:aim_to_gobj        'cort_cart_mask_j' 'cort_cart_gobj_j' 0 0 5
 $
-$say "!-------------------------------------------------------------"
-$say "!   STEP 8.2:  Project defect if it exists"
-$say "!-------------------------------------------------------------"
+$ say "!-------------------------------------------------------------"
+$ say "!   STEP 8.2:  Project defect if it exists"
+$ say "!-------------------------------------------------------------"
 $
 $       ! Define side-specific filenames
 $        call suffix_it defect_mask_j 'defect_mask' 'side_j' 
@@ -445,9 +449,9 @@ $     endif
 $     ! repeat step 8 for other side
 $     if (j .lt. n_sides) then goto j_loop8 
 $
-$say "!-------------------------------------------------------------"
-$say "! STEP 9:  Visualizations "
-$say "!-------------------------------------------------------------"
+$ say "!-------------------------------------------------------------"
+$ say "! STEP 9:  Visualizations "
+$ say "!-------------------------------------------------------------"
 $
 $ visualize:
 $
@@ -479,7 +483,7 @@ $    uct_3d_batch 'preset2_filename' 'vis2_filename' 'tif2_filename'
 $    copy/log 'tif2_filename' 'tif_dir''aim__samp_namet'_vis2.tif 
 $
 $! Visualize cartilage and defects on bone mask
-$    @ez:make_aim    'tmp_filename' 'bone_geo__pos' 'bone_geo__dim' 'bone_geo__off' 'bone_geo__els' char 0 ! empty canvas
+$    @ez:create_aim    'tmp_filename' 'bone_geo__pos' 'bone_geo__dim' 'bone_geo__off' 'bone_geo__els' char 0 ! empty canvas
 $
 $    j = 0
 $    j_loop_v3:

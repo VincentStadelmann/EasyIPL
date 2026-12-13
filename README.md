@@ -46,6 +46,8 @@ $   ICALC == "$UT:ICALC.EXE"
 EasyIPL/
 ├── scripts/      # All .COM scripts
 ├── examples/     # Example use cases or applications
+├── applications/ # Application-specific workflows
+│   └── UTKA/     # Tibial plateau microCT analysis
 ├── icalc/        # Optional ICALC binary
 ├── doc/          # Documentation (WIP)
 └── dev/          # Unfinished business

@@ -38,7 +38,7 @@ $   @ue:ezv6_utka_directories T
 $   @ue:ezv6_utka_filenames T
 $
 $! Log process
-$   @ez:data_logger 'PROCESSING_LOG' 'EZV6_UTKA_ALIGN_AND_XRAY' 'ipl_isq' "rotation_angle"
+$   @ez:data_logger 'PROCESSING_LOG' "EZV6_UTKA_ALIGN_AND_XRAY" 'ipl_isq' "rotation_angle"
 $
 $ goto next
 $ next:
